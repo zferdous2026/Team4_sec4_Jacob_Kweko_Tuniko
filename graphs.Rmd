@@ -1,0 +1,99 @@
+---
+title: "Kweku's code"
+author: "KAM"
+date: "2026-11-09"
+output: html_document
+---
+
+
+```{r}
+
+install.packages(c("WDI", "ggplot2", "dplyr"))
+
+```
+
+```{r}
+library(WDI)
+library(ggplot2)
+library(dplyr)
+```
+```{r}
+
+install.packages("rlang")
+
+```
+
+```{r}
+
+packageVersion("rlang")
+
+```
+
+```{r}
+
+library(WDI)
+library(ggplot2)
+library(dplyr)
+
+```
+```{r}
+
+install.packages(
+  c("rlang", "ggplot2", "dplyr"),
+  dependencies = TRUE
+)
+
+```
+
+```{r}
+
+wdi_data <- WDI(
+  country = "all",
+  indicator = c(
+    gdp_per_capita = "NY.GDP.PCAP.CD",
+    gini = "SI.POV.GINI"
+  ),
+  start = 2022,
+  end = 2022,
+  extra = TRUE
+)
+
+View(wdi_data)
+
+```
+
+
+```{r}
+
+clean_data <- wdi_data %>%
+  filter(
+    region != "Aggregates",
+    !is.na(gdp_per_capita),
+    !is.na(gini),
+    gdp_per_capita > 0
+  )
+
+View(clean_data)
+nrow(clean_data)
+
+```
+
+```{r}
+
+ggplot(clean_data,
+       aes(x = gdp_per_capita, y = gini)) +
+  geom_point(color = "steelblue", size = 2.5,
+             alpha = 0.7) +
+  geom_smooth(method = "lm", se = FALSE,
+              color = "red") +
+  scale_x_log10(labels = scales::label_dollar()) +
+  labs(
+    title = "GDP per Capita vs. Income Inequality (2022)",
+    x = "GDP per Capita (Current US$, log scale)",
+    y = "Gini Index",
+    caption = "Source: World Bank WDI"
+  ) +
+  theme_minimal()
+
+```
+

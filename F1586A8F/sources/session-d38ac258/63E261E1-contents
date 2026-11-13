@@ -1,0 +1,25 @@
+---
+title: "Kweku's code"
+author: "KAM"
+date: "2026-11-09"
+output: html_document
+---
+
+
+```{r}
+
+install.packages(c("WDI", "ggplot2", "dplyr"))
+
+```
+
+```{r}
+library(WDI)
+library(ggplot2)
+library(dplyr)
+```
+```{r}
+
+install.packages("rlang")
+
+```
+
