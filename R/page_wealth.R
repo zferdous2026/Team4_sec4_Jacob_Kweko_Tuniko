@@ -107,7 +107,68 @@ development_path_chart <- function() {
     animation_slider(currentvalue = list(prefix = "Year: ")) %>%
     config(displayModeBar = FALSE)
 }
+# Figure #3 Income Inequality vs. Wealth Distribution across classes
+library(WDI)
+library(tidyverse)
 
+wealth_data <- WDI(
+  country = c("US", "SE", "ZA"),
+  indicator = c(
+    bottom20 = "SI.DST.FRST.20",
+    second20 = "SI.DST.02ND.20",
+    third20 = "SI.DST.03RD.20",
+    fourth20 = "SI.DST.04TH.20",
+    top20 = "SI.DST.05TH.20"
+  ),
+  start = 2010,
+  end = 2025
+)
+lorenz_data <- wealth_data %>%
+  drop_na(bottom20, second20, third20,
+          fourth20, top20) %>%
+  group_by(country) %>%
+  slice_max(year, n = 1, with_ties = FALSE) %>%
+  ungroup() %>%
+  mutate(
+    p0 = 0,
+    p20 = bottom20,
+    p40 = p20 + second20,
+    p60 = p40 + third20,
+    p80 = p60 + fourth20,
+    p100 = 100
+  ) %>%
+  pivot_longer(
+    cols = p0:p100,
+    names_to = "population",
+    values_to = "income"
+  ) %>%
+  mutate(population = parse_number(population))
+lorenz_plot <-ggplot(lorenz_data, aes(
+  x = population,
+  y = income,
+  color = country
+)) +
+  geom_line(linewidth = 1.2) +
+  geom_point(size = 2) +
+  geom_abline(
+    slope = 1,
+    intercept = 0,
+    linetype = "dashed",
+    color = "black"
+  ) +
+  scale_x_continuous(breaks = seq(0, 100, 20)) +
+  scale_y_continuous(breaks = seq(0, 100, 20)) +
+  coord_equal() +
+  labs(
+    title = "Income Inequality and Wealth Distribution",
+    subtitle = "Lorenz Curve Across Countries",
+    x = "Cumulative Population Share (%)",
+    y = "Cumulative Income Share (%)",
+    color = "Country",
+    caption = "Source: World Bank WDI"
+  ) +
+  theme_minimal()
+lorenz_plot
 wealth_figures <- list(
   list(
     id = "1", title = "Richer countries live much longer",
@@ -125,10 +186,12 @@ wealth_figures <- list(
     height = "560px",
     caption = "Preliminary: press play. Each bubble is a country (size = population, colour = region), moving year by year from 1960 to 2024. TODO"
   ),
-  list(
-    id = "3", title = "Q3: TODO (write the finding as a headline)",
-    chart = "Fig 3: TODO (which graph, which variables)",
-    caption = "TODO: 2-3 sentences."
+  list(id = "3",
+       title = "Q3: Greater Income Inequality Means Greater Income Concentration",
+       chart = "Fig 3: Lorenz Curve Across Countries",
+       plot = function(d) lorenz_plot,
+       height = "560px",
+       caption = "The Lorenz curve illustrates how unevenly income is distributed across countries. The further a country's curve deviates from the line of perfect equality, the greater its income inequality. All 3 of the selected countirs are wealthy. Each of the selected countires have different levels of income inequaility. This graph shows that a countries overall economic prosperity does not reflect the economic-well being of the majority of its population."
   )
 )
 

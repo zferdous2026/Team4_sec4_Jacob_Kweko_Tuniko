@@ -88,11 +88,35 @@ inequality_figures <- list(
     height = "560px",
     caption = "Preliminary: r = 0.66 in high-income, 0.44 upper-middle, 0.32 lower-middle and about 0 in low-income countries. TODO"
   ),
-  list(
-    id = "3", title = "Q3: TODO (write the finding as a headline)",
-    chart = "Fig 3: TODO (which graph, which variables)",
-    caption = "TODO: 2-3 sentences."
-  )
+  list(id = "3",
+       title = "Higher GDP per Capita Is Associated with Lower Income Inequality",
+       chart = "Scatter plot: GDP per capita vs. Gini index",
+       x = "GDP per Capita (Current US$, log scale)",
+       y = "Gini Index",
+       plot = function(d) {
+         ggplot(d, aes(x = gdp_per_capita, y = swiid_gini)) +
+           geom_point(
+             color = "steelblue",
+             size = 2.5,
+             alpha = 0.7
+           ) +
+           geom_smooth(
+             method = "lm",
+             se = FALSE,
+             color = "red"
+           ) +
+           scale_x_log10(
+             labels = scales::label_dollar()
+           ) +
+           labs(
+             title = "GDP per Capita vs. Income Inequality (2022)",
+             x = "GDP per Capita (Current US$, log scale)",
+             y = "Gini Index"
+           ) +
+           theme_minimal()
+       },
+       height = "560px",
+       caption = "The graph shows a negative relationship between GDP per capita and income inequality. Each point represents a country, and the red line shows the linear trend. Source: World Bank WDI." )
 )
 
 inequalityUI <- function(id) {
@@ -107,3 +131,4 @@ inequalityUI <- function(id) {
 inequalityServer <- function(id, parent_session) {
   story_server(id, inequality_figures, parent_session, next_page = "spending")
 }
+   
