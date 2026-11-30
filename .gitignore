@@ -15,3 +15,7 @@ analysis/*.html
 analysis/*_files/
 report/*.html
 report/*_files/
+
+# RStudio session state that ended up in the project root (never commit)
+F1586A8F/
+shared/

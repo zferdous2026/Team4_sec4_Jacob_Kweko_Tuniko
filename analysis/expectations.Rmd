@@ -40,18 +40,72 @@ Add, remove or rename the Q sections freely.
 
 **Data:** `scores` has one row per country per outcome (2010s): `actual`, `expected` (predicted from log GDP per capita), `score` (**positive = better than income predicts**), `small_state` (population under 1 million; usually leave out). Outcomes: `life_expect`, `under5_mort`, `infant_mort`, `prim_comp_rate`, `gross_sec_enrol`, `test_scores`, `happiness`. To compare scores with another variable, join with `d` on `iso3c`.
 
-## Q1: TODO (your question)
+## Q1: Which countries live longer, or shorter, than their income predicts?
 
-**Variables:** TODO
+Jacob's question (`FINALExpectedLifeVsActualLife.Rmd`), rebuilt on `country_scores.rds` (2010s, small states left out). The chart code is the same as `dumbbell_chart()` in `R/page_expectations.R`; **if you change the chart, change it in both places.**
 
-```{r q1}
-# Example: rank countries on one outcome
-# scores %>% filter(outcome == "life_expect", !small_state) %>% arrange(desc(score))
+**Variables:** `actual` and `expected` life expectancy (expected = predicted from log GDP per capita), `score` = actual - expected.
+
+```{r q1-chart}
+# Data: actual vs expected life expectancy per country, 2010s (loaded once).
+# expected = what a country's GDP per capita predicts (a straight line of life
+# expectancy on log GDP across all countries); score = actual - expected.
+# Small states (under 1 million people) are left out: their values are noisy.
+life_scores <- readRDS("data/country_scores.rds") %>%
+  filter(outcome == "life_expect", !small_state)
+
+# Figure 1: who beats their income, and who falls short (Jacob's) --------------
+# From Jacob's FINALExpectedLifeVsActualLife.Rmd (dumbbell chart). Each row is
+# a country: the grey dot is the life expectancy its income predicts, the
+# coloured dot is the actual one, and the line between them is the gap.
+# The 10 biggest over- and underperformers, plus the United States (Jacob's
+# notebook always kept the US visible). Uses life_scores, not d.
+dumbbell_chart <- function(n = 10, always_show = "United States") {
+  colours <- c("Lives longer than income predicts" = "#1c5cab",
+               "Lives shorter than income predicts" = "#e2523a")
+
+  top    <- life_scores %>% slice_max(score, n = n)
+  bottom <- life_scores %>% slice_min(score, n = n)
+  extra  <- life_scores %>% filter(country %in% always_show)
+
+  data <- bind_rows(top, bottom, extra) %>%
+    distinct(iso3c, .keep_all = TRUE) %>%
+    mutate(
+      group = if_else(score >= 0, names(colours)[1], names(colours)[2]),
+      # Order rows from biggest overperformer (top) to biggest underperformer
+      country = reorder(country, score),
+      tip = paste0("<b>", country, "</b>",
+                   "<br>Actual: ", round(actual, 1), " years",
+                   "<br>Expected from income: ", round(expected, 1), " years",
+                   "<br>Difference: ", sprintf("%+.1f", score), " years")
+    )
+
+  ggplot(data, aes(y = country)) +
+    geom_segment(aes(x = expected, xend = actual, yend = country),
+                 colour = "#c8c7c1", linewidth = 1.2) +
+    suppressWarnings(geom_point(aes(x = expected, text = tip),
+                                colour = "#8a8985", size = 2.5)) +
+    suppressWarnings(geom_point(aes(x = actual, colour = group, text = tip), size = 3.2)) +
+    scale_colour_manual(values = colours, name = NULL) +
+    labs(x = "Life expectancy (years): grey = expected from income, coloured = actual",
+         y = NULL) +
+    theme_minimal(base_size = 12) +
+    theme(panel.grid.minor = element_blank(), panel.grid.major.y = element_blank())
+}
 ```
 
-**Title:** TODO (the finding in one sentence)
+```{r q1, fig.height = 7}
+# Biggest over- and underperformers
+life_scores %>% slice_max(score, n = 10) %>% select(country, actual, expected, score)
+life_scores %>% slice_min(score, n = 10) %>% select(country, actual, expected, score)
+life_scores %>% filter(country == "United States") %>% select(country, actual, expected, score)
 
-**Caption:** TODO
+dumbbell_chart()
+```
+
+**Title:** Some countries live years longer than their income predicts; others far shorter
+
+**Caption:** Preliminary (Jacob's chart): Albania lives 8.4 years longer than its income predicts, the Kyrgyz Republic and Tajikistan about 7 years; many overperformers are former socialist countries that built universal healthcare and schooling. Nigeria, Eswatini and South Sudan live about 15 years less than predicted, and most underperformers are affected by HIV or conflict. The United States lives 4.8 years shorter than its income predicts. TODO
 
 ## Q2: TODO (your question)
 

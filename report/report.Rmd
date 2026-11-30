@@ -31,7 +31,7 @@ TODO: One paragraph each. **Check every citation against the original paper.**
 
 # 3. What we add
 
-TODO: Global sample (~175 countries, not just rich ones); 2000s → 2010s; inequality, spending, foreign money and institutions compared side by side; four data sources; an interactive app.
+TODO: Global sample (~175 countries, not just rich ones); 2000s → 2010s; inequality, spending and institutions compared side by side; four data sources; an interactive app.
 
 # 4. Data and methods
 
@@ -48,13 +48,10 @@ TODO, from `analysis/inequality.Rmd`
 ## 5.3 Public spending
 TODO, from `analysis/spending.Rmd`
 
-## 5.4 Foreign money
-TODO, from `analysis/foreign.Rmd`
-
-## 5.5 Wellbeing
+## 5.4 Wellbeing
 TODO, from `analysis/wellbeing.Rmd`
 
-## 5.6 Institutions
+## 5.5 Institutions
 TODO, from `analysis/institutions.Rmd`
 
 # 6. Over time

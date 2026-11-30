@@ -7,9 +7,8 @@ One notebook per app page, with **one section per figure**. This is where the an
 | `wealth.Rmd` | 1. Wealth | TBD | 1.1-1.3 |
 | `inequality.Rmd` | 2. Inequality | Jacob | 2.1-2.3 |
 | `spending.Rmd` | 3. Public Spending | TBD | 3.1-3.3 |
-| `foreign.Rmd` | 4. Foreign Money | TBD | 4.1-4.2 |
-| `wellbeing.Rmd` | 5. Wellbeing | TBD | 5.1-5.3 |
-| `institutions.Rmd` | 6. Institutions | TBD | 6.1-6.2 (incl. the key regression) |
+| `wellbeing.Rmd` | 4. Wellbeing | TBD | 5.1-5.3 |
+| `institutions.Rmd` | 5. Institutions | TBD | 6.1-6.2 (incl. the key regression) |
 | `over_time.Rmd` | Over Time | TBD | 7.1-7.3 |
 | `expectations.Rmd` | Beating Expectations | TBD | 8.1-8.3 |
 | `forecast.Rmd` | Forecast & Models | TBD | 9.1-9.4: fable models, global random forest, Neural ODE outline |

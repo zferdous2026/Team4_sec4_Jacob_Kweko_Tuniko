@@ -8,7 +8,7 @@
 2. **What's already known:** Preston curve, Wilkinson & Pickett vs Deaton, Avendano (2012), Leigh, Good Health at Low Cost, "punching above their weight"
 3. **What we add:** global sample, recent data (2000s → 2010s), several explanations compared, interactive app
 4. **Data and methods**
-5. **Results:** wealth → inequality → spending → foreign money → wellbeing → institutions
+5. **Results:** wealth → inequality → spending → wellbeing → institutions
 6. **Over time**
 7. **Beating expectations**
 8. **Forecasts and model comparison**

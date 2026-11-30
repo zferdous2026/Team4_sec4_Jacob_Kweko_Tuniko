@@ -144,16 +144,60 @@ development_path_chart()
 
 **Caption:** Preliminary: press play. Each bubble is a country (size = population, colour = region), moving year by year from 1960 to 2024. TODO
 
-## Q3: TODO (your question)
+## Q3: How is income shared inside rich and middle-income countries?
 
-**Variables:** TODO
+Arthur's question (`graphs.Rmd`). The chart code is the same as `lorenz_chart()` in `R/page_wealth.R`; **if you change the chart, change it in both places.** The data comes from `data/income_shares.rds`, made once by `data-raw/05_income_shares.R`; nothing is downloaded here.
 
-```{r q3}
-# Example (replace with your own variables):
-# summarise_question(d, "gini_index", "infant_mort")
-# quick_scatter(d, "gini_index", "infant_mort", log_y = TRUE)
+**Variables:** income share of each fifth of the population (`q1` = poorest 20% ... `q5` = richest 20%), World Bank, latest year per country.
+
+```{r q3-chart}
+income_shares <- readRDS("data/income_shares.rds")
+
+lorenz_chart <- function(countries = c("Sweden", "United States", "South Africa")) {
+  colours <- setNames(c("#1c5cab", "#eb6834", "#8a63d2")[seq_along(countries)], countries)
+
+  data <- income_shares %>%
+    filter(country %in% countries) %>%
+    group_by(country) %>%
+    slice_max(year, n = 1, with_ties = FALSE) %>%   # latest year per country
+    ungroup() %>%
+    # Cumulative shares: poorest 20% -> poorest 40% -> ... -> everyone (100%)
+    mutate(p0 = 0, p20 = q1, p40 = q1 + q2, p60 = p40 + q3, p80 = p60 + q4, p100 = 100) %>%
+    tidyr::pivot_longer(p0:p100, names_to = "population", values_to = "income_share") %>%
+    mutate(
+      population = as.numeric(sub("p", "", population)),
+      country = factor(country, levels = countries),
+      tip = paste0("<b>", country, "</b> (", year, ")",
+                   "<br>The poorest ", population, "% of people receive ",
+                   round(income_share, 1), "% of all income")
+    )
+
+  ggplot(data, aes(x = population, y = income_share, colour = country, group = country)) +
+    geom_abline(slope = 1, intercept = 0, linetype = "dashed", colour = "grey55") +
+    geom_line(linewidth = 1.1) +
+    suppressWarnings(geom_point(aes(text = tip), size = 2.3)) +
+    scale_colour_manual(values = colours, name = NULL) +
+    scale_x_continuous(breaks = seq(0, 100, 20)) +
+    scale_y_continuous(breaks = seq(0, 100, 20)) +
+    coord_equal() +
+    labs(x = "Share of people, poorest first (%)",
+         y = "Share of all income they receive (%)") +
+    theme_minimal(base_size = 12) +
+    theme(panel.grid.minor = element_blank())
+}
 ```
 
-**Title:** TODO (the finding in one sentence)
+```{r q3}
+# The shares behind the chart: poorest and richest fifth, latest year
+income_shares %>%
+  filter(country %in% c("Sweden", "United States", "South Africa")) %>%
+  group_by(country) %>%
+  slice_max(year, n = 1) %>%
+  select(country, year, income, poorest_20 = q1, richest_20 = q5)
 
-**Caption:** TODO
+lorenz_chart()
+```
+
+**Title:** The richest fifth gets 37% of income in Sweden, 47% in the US and 60% in South Africa
+
+**Caption:** Preliminary (Arthur's chart): the further a curve sags below the dashed line of perfect equality, the more unequal the country. The poorest 20% receive 7.9% of income in Sweden (2023), 5.1% in the United States (2024) and 3.7% in South Africa (2022). Sweden and the US are both high-income, yet the US is far more unequal: a country's wealth says little about how its income is shared. TODO

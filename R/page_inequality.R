@@ -27,7 +27,7 @@
 # countries, comparable across countries) instead of his World Bank Gini. The chart code is written once
 # below (gini_chart) and used by both figures. It's the working example of
 # writing your own chart: copy it to your page and change it.
-# Figure 3 is blank.
+# Figure 3 is Arthur's GDP-vs-Gini chart (graphs.Rmd).
 #
 # ## Data
 #   data/country_period.rds (2010s averages): any variable in docs/variables.md.
@@ -70,6 +70,26 @@ gini_chart <- function(d, split = FALSE) {
   p
 }
 
+# Figure 3: GDP vs inequality (Arthur's) ---------------------------------------
+# Arthur's chart from graphs.Rmd, kept as he drew it (blue dots, red trend
+# line). Only the data and labels were corrected: it plots our 2010s averages
+# (constant 2015 US$, SWIID Gini), not a 2022 World Bank download.
+arthur_gdp_gini_chart <- function(d) {
+  d <- d %>%
+    filter(!is.na(gdp_per_capita), !is.na(swiid_gini)) %>%
+    mutate(tip = paste0("<b>", country, "</b>",
+                        "<br>GDP per capita: $", format(round(gdp_per_capita), big.mark = ","),
+                        "<br>Gini: ", round(swiid_gini, 1)))
+
+  ggplot(d, aes(x = gdp_per_capita, y = swiid_gini)) +
+    suppressWarnings(geom_point(aes(text = tip), color = "steelblue", size = 2.5, alpha = 0.7)) +
+    geom_smooth(method = "lm", formula = y ~ x, se = FALSE, color = "red") +
+    scale_x_log10(labels = scales::label_dollar()) +
+    labs(x = "GDP per capita (constant 2015 US$, log scale)",
+         y = "Gini index (SWIID)") +
+    theme_minimal()
+}
+
 inequality_figures <- list(
   list(
     id = "1", title = "More unequal countries have higher infant mortality",
@@ -88,35 +108,15 @@ inequality_figures <- list(
     height = "560px",
     caption = "Preliminary: r = 0.66 in high-income, 0.44 upper-middle, 0.32 lower-middle and about 0 in low-income countries. TODO"
   ),
-  list(id = "3",
-       title = "Higher GDP per Capita Is Associated with Lower Income Inequality",
-       chart = "Scatter plot: GDP per capita vs. Gini index",
-       x = "GDP per Capita (Current US$, log scale)",
-       y = "Gini Index",
-       plot = function(d) {
-         ggplot(d, aes(x = gdp_per_capita, y = swiid_gini)) +
-           geom_point(
-             color = "steelblue",
-             size = 2.5,
-             alpha = 0.7
-           ) +
-           geom_smooth(
-             method = "lm",
-             se = FALSE,
-             color = "red"
-           ) +
-           scale_x_log10(
-             labels = scales::label_dollar()
-           ) +
-           labs(
-             title = "GDP per Capita vs. Income Inequality (2022)",
-             x = "GDP per Capita (Current US$, log scale)",
-             y = "Gini Index"
-           ) +
-           theme_minimal()
-       },
-       height = "560px",
-       caption = "The graph shows a negative relationship between GDP per capita and income inequality. Each point represents a country, and the red line shows the linear trend. Source: World Bank WDI." )
+  list(
+    id = "3", title = "Higher GDP per capita is associated with lower income inequality",
+    stat = "r = −0.42 · 181 countries",
+    chart = "Scatter: GDP per capita vs Gini index (SWIID), 2010s",
+    x = "gdp_per_capita", y = "swiid_gini",
+    plot = function(d) arthur_gdp_gini_chart(d),
+    height = "460px",
+    caption = "Preliminary (Arthur's chart): the graph shows a negative relationship between GDP per capita and income inequality (r = -0.42, 181 countries). Each point represents a country, and the red line shows the linear trend. Source: World Bank WDI (GDP) and SWIID (Gini). TODO"
+  )
 )
 
 inequalityUI <- function(id) {
@@ -131,4 +131,3 @@ inequalityUI <- function(id) {
 inequalityServer <- function(id, parent_session) {
   story_server(id, inequality_figures, parent_session, next_page = "spending")
 }
-   

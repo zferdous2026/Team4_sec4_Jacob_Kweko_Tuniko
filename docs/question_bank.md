@@ -9,7 +9,7 @@ Every question the app had before the pages were reset to blank templates, plus 
 
 ## Central question (draft)
 
-> Beyond national wealth, what is linked to better health, education and wellbeing (inequality, public spending, foreign money, or institutions), and do these links hold when we follow countries over time?
+> Beyond national wealth, what is linked to better health, education and wellbeing (inequality, public spending or institutions), and do these links hold when we follow countries over time?
 
 ---
 
@@ -53,7 +53,7 @@ Every question the app had before the pages were reset to blank templates, plus 
 | extra | Education spending vs secondary enrollment and test scores | Scatter | `edc_spending` → `gross_sec_enrol`, `test_scores` | |
 | extra | Do states that collect more tax spend more on health? | Scatter | `tax_revenue` → `health_spend` | |
 
-## 4. Foreign Money
+## Removed page: Foreign Money (ideas kept for the report)
 
 **Page question:** Are foreign direct investment and development aid linked to better health?
 
@@ -65,7 +65,7 @@ Every question the app had before the pages were reset to blank templates, plus 
 | extra | Do countries receiving more aid collect less tax? | Scatter | `aid_received_gni` → `tax_revenue` | |
 | extra | Aid vs primary completion | Scatter | `aid_received_gni` → `prim_comp_rate` | |
 
-## 5. Wellbeing
+## 4. Wellbeing
 
 **Page question:** Beyond income, are healthier and more equal countries happier?
 
@@ -78,7 +78,7 @@ Every question the app had before the pages were reset to blank templates, plus 
 | extra | Is corruption linked to lower happiness? | Scatter | `corruption` → `happiness` | |
 | extra | Which countries are happier than their income predicts? | Expectations chart | `country_scores.rds`, outcome `happiness` | |
 
-## 6. Institutions
+## 5. Institutions
 
 **Page question:** Do institutions, such as healthcare that reaches everyone, explain more than income inequality?
 

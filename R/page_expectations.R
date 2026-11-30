@@ -24,6 +24,9 @@
 #
 # Working example: R/page_inequality.R (Jacob's figure).
 #
+# Figure 1 is Jacob's dumbbell chart (FINALExpectedLifeVsActualLife.Rmd),
+# rebuilt on data/country_scores.rds.
+#
 # ## Data
 #   data/country_scores.rds: actual vs expected (from log GDP) per country and
 #   outcome; score > 0 = better than income predicts. Load it once at the
@@ -31,11 +34,60 @@
 #   it inside plot = function(d) {...}.
 # =============================================================================
 
+# Data: actual vs expected life expectancy per country, 2010s (loaded once).
+# expected = what a country's GDP per capita predicts (a straight line of life
+# expectancy on log GDP across all countries); score = actual - expected.
+# Small states (under 1 million people) are left out: their values are noisy.
+life_scores <- readRDS("data/country_scores.rds") %>%
+  filter(outcome == "life_expect", !small_state)
+
+# Figure 1: who beats their income, and who falls short (Jacob's) --------------
+# From Jacob's FINALExpectedLifeVsActualLife.Rmd (dumbbell chart). Each row is
+# a country: the grey dot is the life expectancy its income predicts, the
+# coloured dot is the actual one, and the line between them is the gap.
+# The 10 biggest over- and underperformers, plus the United States (Jacob's
+# notebook always kept the US visible). Uses life_scores, not d.
+dumbbell_chart <- function(n = 10, always_show = "United States") {
+  colours <- c("Lives longer than income predicts" = "#1c5cab",
+               "Lives shorter than income predicts" = "#e2523a")
+
+  top    <- life_scores %>% slice_max(score, n = n)
+  bottom <- life_scores %>% slice_min(score, n = n)
+  extra  <- life_scores %>% filter(country %in% always_show)
+
+  data <- bind_rows(top, bottom, extra) %>%
+    distinct(iso3c, .keep_all = TRUE) %>%
+    mutate(
+      group = if_else(score >= 0, names(colours)[1], names(colours)[2]),
+      # Order rows from biggest overperformer (top) to biggest underperformer
+      country = reorder(country, score),
+      tip = paste0("<b>", country, "</b>",
+                   "<br>Actual: ", round(actual, 1), " years",
+                   "<br>Expected from income: ", round(expected, 1), " years",
+                   "<br>Difference: ", sprintf("%+.1f", score), " years")
+    )
+
+  ggplot(data, aes(y = country)) +
+    geom_segment(aes(x = expected, xend = actual, yend = country),
+                 colour = "#c8c7c1", linewidth = 1.2) +
+    suppressWarnings(geom_point(aes(x = expected, text = tip),
+                                colour = "#8a8985", size = 2.5)) +
+    suppressWarnings(geom_point(aes(x = actual, colour = group, text = tip), size = 3.2)) +
+    scale_colour_manual(values = colours, name = NULL) +
+    labs(x = "Life expectancy (years): grey = expected from income, coloured = actual",
+         y = NULL) +
+    theme_minimal(base_size = 12) +
+    theme(panel.grid.minor = element_blank(), panel.grid.major.y = element_blank())
+}
+
 expectations_figures <- list(
   list(
-    id = "1", title = "Q1: TODO (write the finding as a headline)",
-    chart = "Fig 1: TODO (which graph, which variables)",
-    caption = "TODO: 2-3 sentences."
+    id = "1", title = "Some countries live years longer than their income predicts; others far shorter",
+    stat = "Albania +8.4 \u00b7 Nigeria \u221215.3 years",
+    chart = "Dumbbell: actual vs expected life expectancy, 10 biggest over- and underperformers and the US, 2010s",
+    plot = function(d) dumbbell_chart(),
+    height = "620px",
+    caption = "Preliminary (Jacob's chart): Albania lives 8.4 years longer than its income predicts, the Kyrgyz Republic and Tajikistan about 7 years; many overperformers are former socialist countries that built universal healthcare and schooling. Nigeria, Eswatini and South Sudan live about 15 years less than predicted, and most underperformers are affected by HIV or conflict. The United States lives 4.8 years shorter than its income predicts. TODO"
   ),
   list(
     id = "2", title = "Q2: TODO (write the finding as a headline)",

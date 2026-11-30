@@ -128,10 +128,10 @@ spendingUI <- function(id) {
     id, "3. Public Spending",
     "TODO: the question this page answers",
     "TODO: the answer in one sentence",
-    spending_figures, next_label = "4. Foreign Money"
+    spending_figures, next_label = "4. Wellbeing"
   )
 }
 
 spendingServer <- function(id, parent_session) {
-  story_server(id, spending_figures, parent_session, next_page = "foreign")
+  story_server(id, spending_figures, parent_session, next_page = "wellbeing")
 }

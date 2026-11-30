@@ -1,6 +1,6 @@
 # page_wellbeing.R
 # =============================================================================
-# The Evidence · 5. Wellbeing
+# The Evidence · 4. Wellbeing
 # Owner: TBD
 #
 # ## This page is a blank template: write your own questions and graphs
@@ -100,10 +100,10 @@ wellbeing_figures <- list(
 
 wellbeingUI <- function(id) {
   story_page(
-    id, "5. Wellbeing",
+    id, "4. Wellbeing",
     "TODO: the question this page answers",
     "TODO: the answer in one sentence",
-    wellbeing_figures, next_label = "6. Institutions"
+    wellbeing_figures, next_label = "5. Institutions"
   )
 }
 

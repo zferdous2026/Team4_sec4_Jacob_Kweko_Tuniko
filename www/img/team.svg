@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 260" role="img" aria-label="Illustration: three people in front of a chart">
+  <!-- Background chart: bars and a trend line -->
+  <g fill="#ffffff" fill-opacity="0.12">
+    <rect x="40"  y="150" width="34" height="80" rx="4"/>
+    <rect x="92"  y="118" width="34" height="112" rx="4"/>
+    <rect x="144" y="132" width="34" height="98" rx="4"/>
+    <rect x="248" y="90"  width="34" height="140" rx="4"/>
+    <rect x="300" y="70"  width="34" height="160" rx="4"/>
+    <rect x="352" y="44"  width="34" height="186" rx="4"/>
+  </g>
+  <path d="M40 140 C 110 120, 170 110, 230 86 S 340 40, 390 30" fill="none"
+        stroke="#86b6ef" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 6"/>
+  <line x1="24" y1="232" x2="400" y2="232" stroke="#ffffff" stroke-opacity="0.35" stroke-width="2"/>
+
+  <!-- Three people -->
+  <g>
+    <circle cx="130" cy="150" r="22" fill="#86b6ef"/>
+    <path d="M90 232 C 92 196, 112 180, 130 180 C 148 180, 168 196, 170 232 Z" fill="#86b6ef"/>
+  </g>
+  <g>
+    <circle cx="290" cy="150" r="22" fill="#3987e5"/>
+    <path d="M250 232 C 252 196, 272 180, 290 180 C 308 180, 328 196, 330 232 Z" fill="#3987e5"/>
+  </g>
+  <g>
+    <circle cx="210" cy="132" r="27" fill="#ffffff"/>
+    <path d="M160 232 C 162 188, 186 168, 210 168 C 234 168, 258 188, 260 232 Z" fill="#ffffff"/>
+    <!-- Magnifying glass held by the middle person -->
+    <circle cx="262" cy="118" r="17" fill="none" stroke="#eda100" stroke-width="5"/>
+    <line x1="250" y1="131" x2="236" y2="148" stroke="#eda100" stroke-width="6" stroke-linecap="round"/>
+  </g>
+</svg>

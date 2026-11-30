@@ -58,7 +58,7 @@ What governments collect and spend. Plus any outcome above.
 | `gov_rev_nogrant` | Government revenue (excl. grants) | % of GDP | World Bank | 162 | 63.6% |
 | `gov_expense` | Government expense | % of GDP | World Bank | 161 | 63.6% |
 
-## 4. Foreign Money
+## Other economic variables (foreign money, natural resources)
 
 Money from abroad, and natural resources. Plus any outcome above.
 
@@ -68,7 +68,7 @@ Money from abroad, and natural resources. Plus any outcome above.
 | `aid_received_gni` | Aid received (net ODA) | % of GNI | World Bank | 162 | 63.5% |
 | `resource_rents` | Natural resource rents | % of GDP | World Bank | 214 | 96.3% |
 
-## 5. Wellbeing
+## 4. Wellbeing
 
 Happiness (and the outcomes above). Plus any outcome above.
 
@@ -76,7 +76,7 @@ Happiness (and the outcomes above). Plus any outcome above.
 |---|---|---|---|---|---|
 | `happiness` | Life evaluation (happiness) | 0-10 ladder score | World Happiness Report | 164 | 56.6% |
 
-## 6. Institutions
+## 5. Institutions
 
 V-Dem measures of how the state works. Plus any outcome above.
 

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 360" role="img" aria-label="Illustration: a globe behind a rising curve of country bubbles">
+  <!-- Globe outline with meridians and parallels -->
+  <g fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.5">
+    <circle cx="372" cy="176" r="150"/>
+    <ellipse cx="372" cy="176" rx="60" ry="150"/>
+    <ellipse cx="372" cy="176" rx="112" ry="150"/>
+    <line x1="372" y1="26" x2="372" y2="326"/>
+    <ellipse cx="372" cy="176" rx="150" ry="52"/>
+    <ellipse cx="372" cy="176" rx="132" ry="108"/>
+    <line x1="222" y1="176" x2="522" y2="176"/>
+  </g>
+
+  <!-- Chart axes -->
+  <g stroke="#ffffff" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round">
+    <line x1="40" y1="320" x2="530" y2="320"/>
+    <line x1="40" y1="320" x2="40" y2="40"/>
+  </g>
+  <g fill="#ffffff" fill-opacity="0.35">
+    <polygon points="530,314 542,320 530,326"/>
+    <polygon points="34,40 40,28 46,40"/>
+  </g>
+
+  <!-- The "Preston curve": steep gains at low income that level off -->
+  <path d="M52 296 C 150 210, 230 120, 330 92 S 470 70, 520 66"
+        fill="none" stroke="#86b6ef" stroke-width="4" stroke-linecap="round" stroke-opacity="0.9"/>
+
+  <!-- Countries as bubbles (size = population) -->
+  <g>
+    <circle cx="72"  cy="300" r="9"  fill="#86b6ef" fill-opacity="0.85"/>
+    <circle cx="96"  cy="262" r="16" fill="#3987e5" fill-opacity="0.85"/>
+    <circle cx="118" cy="286" r="7"  fill="#86b6ef" fill-opacity="0.8"/>
+    <circle cx="142" cy="226" r="11" fill="#86b6ef" fill-opacity="0.85"/>
+    <circle cx="170" cy="198" r="24" fill="#3987e5" fill-opacity="0.8"/>
+    <circle cx="198" cy="214" r="8"  fill="#ffffff" fill-opacity="0.7"/>
+    <circle cx="214" cy="160" r="13" fill="#86b6ef" fill-opacity="0.85"/>
+    <circle cx="246" cy="138" r="30" fill="#1c5cab" fill-opacity="0.85" stroke="#86b6ef" stroke-opacity="0.6" stroke-width="2"/>
+    <circle cx="282" cy="150" r="9"  fill="#ffffff" fill-opacity="0.7"/>
+    <circle cx="306" cy="108" r="14" fill="#3987e5" fill-opacity="0.9"/>
+    <circle cx="340" cy="118" r="7"  fill="#86b6ef" fill-opacity="0.85"/>
+    <circle cx="366" cy="90"  r="19" fill="#1c5cab" fill-opacity="0.9" stroke="#86b6ef" stroke-opacity="0.6" stroke-width="2"/>
+    <circle cx="402" cy="84"  r="10" fill="#ffffff" fill-opacity="0.75"/>
+    <circle cx="430" cy="74"  r="15" fill="#3987e5" fill-opacity="0.9"/>
+    <circle cx="462" cy="80"  r="8"  fill="#86b6ef" fill-opacity="0.85"/>
+    <circle cx="490" cy="66"  r="12" fill="#ffffff" fill-opacity="0.8"/>
+    <circle cx="512" cy="76"  r="6"  fill="#86b6ef" fill-opacity="0.85"/>
+  </g>
+
+  <!-- One country above the curve: "beating expectations" -->
+  <g>
+    <circle cx="192" cy="134" r="10" fill="#eda100"/>
+    <circle cx="192" cy="134" r="17" fill="none" stroke="#eda100" stroke-width="2" stroke-dasharray="4 4"/>
+    <line x1="192" y1="151" x2="192" y2="186" stroke="#eda100" stroke-width="2" stroke-dasharray="3 4"/>
+  </g>
+</svg>

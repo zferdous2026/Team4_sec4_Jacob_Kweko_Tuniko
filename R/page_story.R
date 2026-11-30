@@ -81,7 +81,8 @@ figure_card <- function(ns, fig) {
     } else {
       placeholder(fig$chart, height)
     },
-    p(class = "figure-caption mt-3 mb-1", fig$caption),
+    # Caption without its trailing "TODO" reminder (hidden if still a placeholder)
+    if (!is.null(clean_text(fig$caption))) p(class = "figure-caption mt-3 mb-1", clean_text(fig$caption)),
     div(
       class = "d-flex justify-content-between align-items-center",
       if (!is.null(fig$toggle)) checkboxInput(ns(paste0("toggle_", fig$id)), fig$toggle) else span(),
@@ -92,14 +93,32 @@ figure_card <- function(ns, fig) {
 
 story_page <- function(id, title, subquestion, takeaway, figures, next_label = NULL) {
   ns <- NS(id)
+  chapter <- chapters[[id]]   # number, icon and teaser (helpers.R)
+
+  # Visitors only see finished work: figures with a chart, and a page
+  # question / takeaway that isn't "TODO" (show_drafts in helpers.R shows all)
+  shown <- Filter(function(fig) show_drafts || !is.null(fig$plot), figures)
+  question <- if (!is_draft(subquestion) || show_drafts) subquestion else chapter$teaser
 
   div(
     class = "story-page container-lg py-4", style = "max-width: 960px;",
-    h2(title),
-    p(class = "lead", subquestion),
+
+    # Chapter header band: "Chapter 2", the title, the page question, an icon
+    div(
+      class = "chapter-band",
+      div(class = "chapter-text",
+          if (!is.null(chapter)) span(class = "chapter-kicker", paste("Chapter", chapter$n)),
+          # "2. Inequality" -> "Inequality" (the number is in the kicker)
+          h1(sub("^[0-9]+[.] *", "", title)),
+          if (!is.null(question)) p(class = "chapter-question", question)),
+      if (!is.null(chapter)) div(class = "chapter-icon", icon(chapter$icon))
+    ),
+
     # The takeaway as a pull-quote (styled by .takeaway in app.R's theme)
-    div(class = "takeaway", tags$span(class = "takeaway-label", "Takeaway"), takeaway),
-    lapply(figures, function(fig) figure_card(ns, fig)),
+    if (show_drafts || !is_draft(takeaway))
+      div(class = "takeaway", tags$span(class = "takeaway-label", "Takeaway"), takeaway),
+
+    lapply(shown, function(fig) figure_card(ns, fig)),
     if (!is.null(next_label)) next_button(ns, next_label)
   )
 }

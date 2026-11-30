@@ -110,16 +110,35 @@ gini_chart(d, split = TRUE)
 
 **Caption:** Preliminary: r = 0.66 in high-income, 0.44 upper-middle, 0.32 lower-middle and about 0 in low-income countries. TODO
 
-## Q3: TODO (your question)
+## Q3: Are richer countries less unequal?
 
-**Variables:** TODO
+Arthur's chart (`graphs.Rmd`), kept as he drew it but on our data: 2010s averages, GDP in constant 2015 US$, SWIID Gini. The chart code is the same as `arthur_gdp_gini_chart()` in `R/page_inequality.R`; **if you change the chart, change it in both places.**
 
-```{r q3}
-# Example (replace with your own variables):
-# summarise_question(d, "gini_index", "infant_mort")
-# quick_scatter(d, "gini_index", "infant_mort", log_y = TRUE)
+**Variables:** `gdp_per_capita` (log scale) and `swiid_gini`, 2010s averages.
+
+```{r q3-chart}
+arthur_gdp_gini_chart <- function(d) {
+  d <- d %>%
+    filter(!is.na(gdp_per_capita), !is.na(swiid_gini)) %>%
+    mutate(tip = paste0("<b>", country, "</b>",
+                        "<br>GDP per capita: $", format(round(gdp_per_capita), big.mark = ","),
+                        "<br>Gini: ", round(swiid_gini, 1)))
+
+  ggplot(d, aes(x = gdp_per_capita, y = swiid_gini)) +
+    suppressWarnings(geom_point(aes(text = tip), color = "steelblue", size = 2.5, alpha = 0.7)) +
+    geom_smooth(method = "lm", formula = y ~ x, se = FALSE, color = "red") +
+    scale_x_log10(labels = scales::label_dollar()) +
+    labs(x = "GDP per capita (constant 2015 US$, log scale)",
+         y = "Gini index (SWIID)") +
+    theme_minimal()
+}
 ```
 
-**Title:** TODO (the finding in one sentence)
+```{r q3}
+summarise_question(d, "gdp_per_capita", "swiid_gini")$overall
+arthur_gdp_gini_chart(d)
+```
 
-**Caption:** TODO
+**Title:** Higher GDP per capita is associated with lower income inequality
+
+**Caption:** Preliminary (Arthur's chart): the graph shows a negative relationship between GDP per capita and income inequality (r = -0.42, 181 countries). Each point represents a country, and the red line shows the linear trend. Source: World Bank WDI (GDP) and SWIID (Gini). TODO

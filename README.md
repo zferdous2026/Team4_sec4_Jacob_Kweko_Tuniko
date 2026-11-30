@@ -4,7 +4,7 @@
 
 An interactive Shiny app about one question:
 
-> **Beyond national wealth, what is linked to better health, education and wellbeing (inequality, public spending, foreign money, or institutions), and do these links hold when we follow countries over time?**
+> **Beyond national wealth, what is linked to better health, education and wellbeing (inequality, public spending or institutions), and do these links hold when we follow countries over time?**
 
 Data: World Bank World Development Indicators, SWIID (inequality), World Happiness Report 2026, and V-Dem (institutions). 217 countries, 1960-2025.
 
@@ -51,9 +51,8 @@ Story pages are like an illustrated article: a sub-question, a takeaway, then 2-
 | The Evidence · 1. Wealth | 1.1-1.3: income explains most of health and happiness, less of schooling | TBD |
 | The Evidence · 2. Inequality | 2.1-2.3: inequality goes with worse health, beyond income; not with schooling | Jacob |
 | The Evidence · 3. Public Spending | 3.1-3.3: spending helps, modestly | TBD |
-| The Evidence · 4. Foreign Money | 4.1-4.2: no link beyond income | TBD |
-| The Evidence · 5. Wellbeing | 5.1-5.3: income and health go with happiness; inequality matters little | TBD |
-| The Evidence · 6. Institutions | 6.1-6.2: equal healthcare is the strongest link; explains part of the inequality link | TBD |
+| The Evidence · 4. Wellbeing | 5.1-5.3: income and health go with happiness; inequality matters little | TBD |
+| The Evidence · 5. Institutions | 6.1-6.2: equal healthcare is the strongest link; explains part of the inequality link | TBD |
 | Over Time | 7.1-7.3: the links between countries vanish within countries | TBD |
 | Beating Expectations | 8.1-8.3: who beats their income, and what they share | TBD |
 | **Forecast & Models** | 9.1-9.4: forecast to 2035; model back-test from drift to ML and a Neural ODE; what predicts improvement | TBD |

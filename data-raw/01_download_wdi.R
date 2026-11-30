@@ -28,36 +28,6 @@ indicators <- c(
   tax_revenue      = "GC.TAX.TOTL.GD.ZS",
   urban_pop        = "SP.URB.TOTL.IN.ZS",
 
-<<<<<<< HEAD
-for (d in datasets) {
-  write.csv(get(d), file.path("data-raw", paste0(d, ".csv")), row.names = FALSE)
-}
-
-```{r}
-library(WDI)
-library(tidyverse)
-
-# Download Gini coefficient data from World Bank
-gini_data <- WDI(
-  country = "all",
-  indicator = "SI.POV.GINI",
-  start = 2010,
-  end = 2024
-)
-
-# Save dataset as CSV
-write_csv(gini_data, "gini_world_data.csv")
-
-# Check the data
-head(gini_data)
-dim(gini_data)
-```
-
-
-
-
-
-=======
   # Education
   gross_prim_enrol = "SE.PRM.ENRR",
   gross_sec_enrol  = "SE.SEC.ENRR",
@@ -97,4 +67,3 @@ for (name in names(indicators)) {
   data <- WDI(indicator = setNames(indicators[[name]], name), extra = TRUE)
   write.csv(data, path, row.names = FALSE)
 }
->>>>>>> 187ad9ec839d244135616691481e4be016db8026

@@ -1,5 +1,0 @@
-"0","library(WDI)"
-"0","library(ggplot2)"
-"2","Error: package or namespace load failed for ‘ggplot2’ in loadNamespace(i, c(lib.loc, .libPaths()), versionCheck = vI[[i]]):
- namespace ‘rlang’ 1.1.5 is already loaded, but >= 1.1.7 is required
-"

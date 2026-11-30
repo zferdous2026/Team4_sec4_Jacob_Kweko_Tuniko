@@ -1,5 +1,5 @@
 ---
-title: "5. Wellbeing"
+title: "4. Wellbeing"
 author: "TBD"
 output: html_document
 ---
@@ -18,7 +18,7 @@ d <- decade("2010-2019")   # one row per country, 2010s averages
 
 ## How to use this notebook
 
-This is where you work out the questions for the **5. Wellbeing** page (`R/page_wellbeing.R`) before they go on the website.
+This is where you work out the questions for the **4. Wellbeing** page (`R/page_wellbeing.R`) before they go on the website.
 
 1. **Pick a question** for each figure. Ideas: `docs/question_bank.md`. Variables: `docs/variables.md`.
 2. **Work it out** in the figure's chunk below: numbers first, then a quick chart.

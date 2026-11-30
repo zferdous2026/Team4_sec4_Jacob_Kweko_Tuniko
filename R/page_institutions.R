@@ -1,6 +1,6 @@
 # page_institutions.R
 # =============================================================================
-# The Evidence · 6. Institutions
+# The Evidence · 5. Institutions
 # Owner: TBD
 #
 # ## This page is a blank template: write your own questions and graphs
@@ -25,7 +25,8 @@
 # Working example: R/page_inequality.R (Jacob's figure).
 #
 # Figures 2 and 3 are Jacob's (HealthEqualityVSHapiness2.Rmd and
-# DemocracyVsCorruption.Rmd), rebuilt on 2010s averages.
+# DemocracyVsCorruption.Rmd), rebuilt on 2010s averages. Figure 4 is
+# Jacob's EducationEqualityvsHappiness.Rmd (about life expectancy).
 #
 # ## Data
 #   data/country_period.rds (2010s averages). V-Dem variables: democracy,
@@ -154,6 +155,47 @@ democracy_corruption_chart <- function(d) {
     theme(panel.grid.minor = element_blank())
 }
 
+# Figure 4: educational equality vs life expectancy (Jacob's) ------------------
+# From Jacob's EducationEqualityvsHappiness.Rmd (which is about life
+# expectancy, despite the name). Countries are split into thirds by
+# educational equality (V-Dem); bars show the median life expectancy of each
+# third, dots the countries.
+# by_income = TRUE: one panel per income group (the figure's toggle).
+educ_life_chart <- function(d, by_income = FALSE) {
+  colours <- c("Lower" = "#86b6ef", "Middle" = "#3987e5", "Higher" = "#0d366b")
+
+  d <- d %>%
+    filter(!is.na(educ_equality), !is.na(life_expect), !is.na(income)) %>%
+    mutate(
+      educ_group = factor(ntile(educ_equality, 3), levels = 1:3, labels = names(colours)),
+      tip = paste0("<b>", country, "</b>",
+                   "<br>", income,
+                   "<br>Educational equality: ", round(educ_equality, 2),
+                   "<br>Life expectancy: ", round(life_expect, 1), " years")
+    )
+
+  # Median of each third (within each income group when split)
+  medians <- d %>%
+    group_by(educ_group, across(any_of(if (by_income) "income" else character(0)))) %>%
+    summarise(median_life = median(life_expect), .groups = "drop")
+
+  p <- ggplot(d, aes(x = educ_group)) +
+    geom_col(data = medians, aes(y = median_life, fill = educ_group), alpha = 0.7, width = 0.65) +
+    suppressWarnings(geom_point(aes(y = life_expect, text = tip),
+                                position = position_jitter(width = 0.15, height = 0, seed = 1),
+                                colour = "#2b2d31", alpha = 0.55, size = 1.8)) +
+    scale_fill_manual(values = colours) +
+    # Start the axis at 40 so the differences between bars are visible
+    coord_cartesian(ylim = c(40, 90)) +
+    labs(x = "Educational equality (thirds of countries: lower, middle, higher)",
+         y = "Life expectancy (years); bar = median") +
+    theme_minimal(base_size = 12) +
+    theme(legend.position = "none", panel.grid.minor = element_blank())
+
+  if (by_income) p <- p + facet_wrap(~ income, ncol = 2)
+  p
+}
+
 institutions_figures <- list(
   list(
     id = "1", title = "Equal access to schooling goes with better learning; spending doesn't",
@@ -181,12 +223,22 @@ institutions_figures <- list(
     plot = function(d) democracy_corruption_chart(d),
     height = "460px",
     caption = "Preliminary: more democratic countries are less corrupt (r = -0.68, 175 countries; -0.53 at similar income levels), but not steadily. Countries that are only partly democratic (democracy 0.2-0.4) are the most corrupt of all (median 0.81); corruption falls sharply only among full democracies (median 0.05). TODO"
+  ),
+  list(
+    id = "4", title = "Countries with more equal schooling live longer",
+    stat = "r = 0.25 at similar income",
+    chart = "Bars: median life expectancy by thirds of educational equality, 2010s",
+    x = "educ_equality", y = "life_expect",
+    plot = function(d, toggle) educ_life_chart(d, by_income = toggle),
+    toggle = "Compare within income groups",
+    height = "480px",
+    caption = "Preliminary (Jacob's chart): in the third of countries where schooling is shared most equally, median life expectancy is 80.6 years, against 72.1 in the middle third and 65.1 in the least equal third (r = 0.72, 175 countries). At similar income levels the link is weaker (r = 0.25). TODO"
   )
 )
 
 institutionsUI <- function(id) {
   story_page(
-    id, "6. Institutions",
+    id, "5. Institutions",
     "TODO: the question this page answers",
     "TODO: the answer in one sentence",
     institutions_figures, next_label = "Over Time"

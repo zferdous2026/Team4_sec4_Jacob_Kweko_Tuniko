@@ -27,6 +27,8 @@
 # ## Data
 #   data/country_period.rds (2010s averages): any variable in docs/variables.md.
 #   Figure 2 also uses data/wdi_clean.rds (every year), loaded below.
+#   Figure 3 (Arthur's Lorenz curves) uses data/income_shares.rds, made by
+#   data-raw/05_income_shares.R.
 # =============================================================================
 
 # Data for the animated chart: every country, every year (loaded once)
@@ -107,68 +109,49 @@ development_path_chart <- function() {
     animation_slider(currentvalue = list(prefix = "Year: ")) %>%
     config(displayModeBar = FALSE)
 }
-# Figure #3 Income Inequality vs. Wealth Distribution across classes
-library(WDI)
-library(tidyverse)
 
-wealth_data <- WDI(
-  country = c("US", "SE", "ZA"),
-  indicator = c(
-    bottom20 = "SI.DST.FRST.20",
-    second20 = "SI.DST.02ND.20",
-    third20 = "SI.DST.03RD.20",
-    fourth20 = "SI.DST.04TH.20",
-    top20 = "SI.DST.05TH.20"
-  ),
-  start = 2010,
-  end = 2025
-)
-lorenz_data <- wealth_data %>%
-  drop_na(bottom20, second20, third20,
-          fourth20, top20) %>%
-  group_by(country) %>%
-  slice_max(year, n = 1, with_ties = FALSE) %>%
-  ungroup() %>%
-  mutate(
-    p0 = 0,
-    p20 = bottom20,
-    p40 = p20 + second20,
-    p60 = p40 + third20,
-    p80 = p60 + fourth20,
-    p100 = 100
-  ) %>%
-  pivot_longer(
-    cols = p0:p100,
-    names_to = "population",
-    values_to = "income"
-  ) %>%
-  mutate(population = parse_number(population))
-lorenz_plot <-ggplot(lorenz_data, aes(
-  x = population,
-  y = income,
-  color = country
-)) +
-  geom_line(linewidth = 1.2) +
-  geom_point(size = 2) +
-  geom_abline(
-    slope = 1,
-    intercept = 0,
-    linetype = "dashed",
-    color = "black"
-  ) +
-  scale_x_continuous(breaks = seq(0, 100, 20)) +
-  scale_y_continuous(breaks = seq(0, 100, 20)) +
-  coord_equal() +
-  labs(
-    title = "Income Inequality and Wealth Distribution",
-    subtitle = "Lorenz Curve Across Countries",
-    x = "Cumulative Population Share (%)",
-    y = "Cumulative Income Share (%)",
-    color = "Country",
-    caption = "Source: World Bank WDI"
-  ) +
-  theme_minimal()
-lorenz_plot
+# Figure 3: Lorenz curves (Arthur's) -------------------------------------------
+# From Arthur's graphs.Rmd. A Lorenz curve shows how income is shared: the
+# poorest 20% of people get x% of income, the poorest 40% get y%, and so on.
+# The dashed diagonal is perfect equality; the further a curve sags below it,
+# the more unequal the country.
+# Data: data/income_shares.rds, made ONCE by data-raw/05_income_shares.R (the
+# app never downloads). Each country's most recent year is used.
+income_shares <- readRDS("data/income_shares.rds")
+
+lorenz_chart <- function(countries = c("Sweden", "United States", "South Africa")) {
+  colours <- setNames(c("#1c5cab", "#eb6834", "#8a63d2")[seq_along(countries)], countries)
+
+  data <- income_shares %>%
+    filter(country %in% countries) %>%
+    group_by(country) %>%
+    slice_max(year, n = 1, with_ties = FALSE) %>%   # latest year per country
+    ungroup() %>%
+    # Cumulative shares: poorest 20% -> poorest 40% -> ... -> everyone (100%)
+    mutate(p0 = 0, p20 = q1, p40 = q1 + q2, p60 = p40 + q3, p80 = p60 + q4, p100 = 100) %>%
+    tidyr::pivot_longer(p0:p100, names_to = "population", values_to = "income_share") %>%
+    mutate(
+      population = as.numeric(sub("p", "", population)),
+      country = factor(country, levels = countries),
+      tip = paste0("<b>", country, "</b> (", year, ")",
+                   "<br>The poorest ", population, "% of people receive ",
+                   round(income_share, 1), "% of all income")
+    )
+
+  ggplot(data, aes(x = population, y = income_share, colour = country, group = country)) +
+    geom_abline(slope = 1, intercept = 0, linetype = "dashed", colour = "grey55") +
+    geom_line(linewidth = 1.1) +
+    suppressWarnings(geom_point(aes(text = tip), size = 2.3)) +
+    scale_colour_manual(values = colours, name = NULL) +
+    scale_x_continuous(breaks = seq(0, 100, 20)) +
+    scale_y_continuous(breaks = seq(0, 100, 20)) +
+    coord_equal() +
+    labs(x = "Share of people, poorest first (%)",
+         y = "Share of all income they receive (%)") +
+    theme_minimal(base_size = 12) +
+    theme(panel.grid.minor = element_blank())
+}
+
 wealth_figures <- list(
   list(
     id = "1", title = "Richer countries live much longer",
@@ -186,12 +169,13 @@ wealth_figures <- list(
     height = "560px",
     caption = "Preliminary: press play. Each bubble is a country (size = population, colour = region), moving year by year from 1960 to 2024. TODO"
   ),
-  list(id = "3",
-       title = "Q3: Greater Income Inequality Means Greater Income Concentration",
-       chart = "Fig 3: Lorenz Curve Across Countries",
-       plot = function(d) lorenz_plot,
-       height = "560px",
-       caption = "The Lorenz curve illustrates how unevenly income is distributed across countries. The further a country's curve deviates from the line of perfect equality, the greater its income inequality. All 3 of the selected countirs are wealthy. Each of the selected countires have different levels of income inequaility. This graph shows that a countries overall economic prosperity does not reflect the economic-well being of the majority of its population."
+  list(
+    id = "3", title = "The richest fifth gets 37% of income in Sweden, 47% in the US and 60% in South Africa",
+    stat = "Richest 20%: 37% to 60%",
+    chart = "Lorenz curves: cumulative income share by share of people, Sweden, US, South Africa",
+    plot = function(d) lorenz_chart(),
+    height = "520px",
+    caption = "Preliminary (Arthur's chart): the further a curve sags below the dashed line of perfect equality, the more unequal the country. The poorest 20% receive 7.9% of income in Sweden (2023), 5.1% in the United States (2024) and 3.7% in South Africa (2022). Sweden and the US are both high-income, yet the US is far more unequal: a country's wealth says little about how its income is shared. TODO"
   )
 )
 

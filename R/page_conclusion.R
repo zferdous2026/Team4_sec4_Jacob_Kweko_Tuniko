@@ -5,7 +5,7 @@
 #
 # ## Central question
 # Beyond national wealth, what is linked to better health, education and
-# wellbeing (inequality, public spending, foreign money, or institutions),
+# wellbeing (inequality, public spending or institutions),
 # and do these links hold when we follow countries over time?
 #
 # ## Your tasks (do this page LAST, once the other findings are written)

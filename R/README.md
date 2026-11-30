@@ -12,12 +12,11 @@ Shiny runs every `.R` file in this folder (alphabetically) before `app.R`. Each 
 | `page_wealth.R` | The Evidence · 1. Wealth | TBD | Figures + preliminary captions |
 | `page_inequality.R` | The Evidence · 2. Inequality | Jacob | Figures + preliminary captions |
 | `page_spending.R` | The Evidence · 3. Public Spending | TBD | Figures + preliminary captions |
-| `page_foreign.R` | The Evidence · 4. Foreign Money | TBD | Figures + preliminary captions |
-| `page_wellbeing.R` | The Evidence · 5. Wellbeing | TBD | Figures + preliminary captions |
-| `page_institutions.R` | The Evidence · 6. Institutions | TBD | Figures + preliminary captions |
+| `page_wellbeing.R` | The Evidence · 4. Wellbeing | TBD | Figures + preliminary captions |
+| `page_institutions.R` | The Evidence · 5. Institutions | TBD | Figures + preliminary captions |
 | `page_over_time.R` | Over Time | TBD | Figures + preliminary captions |
-| `page_expectations.R` | Beating Expectations | TBD | Figures + preliminary captions |
-| `page_forecast.R` | Forecast & Models | TBD | Figures defined; models in `analysis/forecast.Rmd` |
+| `page_expectations.R` | Beating Expectations | TBD | Fig 1 done (Jacob's dumbbell); Figs 2-3 TODO |
+| `page_forecast.R` | Forecast & Models | TBD | Fan chart, model comparison, importance done (from forecast_results.rds) |
 | `page_conclusion.R` | Conclusion | TBD | Layout done, do last |
 | `page_explorer.R` | Explore · Explorer | App lead | Done: any two indicators, decade, highlight a country, r and r at similar income |
 | `page_map.R` | Explore · World Map | TBD | Map + country profile done (from Jacob's map); more modes TODO |
