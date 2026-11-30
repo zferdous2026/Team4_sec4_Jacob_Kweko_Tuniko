@@ -86,11 +86,42 @@ wellbeing_figures <- list(
     height = "520px",
     caption = "Preliminary: the third of countries with the most equal healthcare report a median happiness of 6.3, against 4.4 for the least equal third (r = 0.68, 162 countries). TODO"
   ),
+  
+  ##Kweku's Income Inequality vs. HIV healthcare accessibilty graph
+  
   list(
-    id = "2", title = "Q2: TODO (write the finding as a headline)",
-    chart = "Fig 2: TODO (which graph, which variables)",
-    caption = "TODO: 2-3 sentences."
+    title = "Greater income inequality is weakly associated with lower HIV treatment coverage",
+    
+    chart = "Income inequality vs. HIV treatment coverage",
+    
+    caption = "Across 72 countries in 2018, income inequality exhibited a weak negative correlation (r = -0.22) with antiretroviral therapy coverage. This suggests that more economically unequal societies tend to have slightly lower HIV treatment coverage, although other factors likely play a substantial role in determining healthcare accessibility.",
+    
+    plot = function(d) {
+      
+      hiv <- readRDS("data/hiv_plot_data.rds")
+      
+      ggplot(hiv, aes(x = gini, y = hiv_treatment)) +
+        geom_point(
+          aes(color = region),
+          size = 3,
+          alpha = 0.8
+        ) +
+        geom_smooth(
+          method = "lm",
+          color = "black",
+          se = TRUE
+        ) +
+        labs(
+          subtitle = "Cross-country comparison, 2018",
+          x = "Gini Index",
+          y = "Antiretroviral Therapy Coverage (%)",
+          color = "Region",
+          caption = "Source: World Bank WDI"
+        ) +
+        theme_minimal()
+    }
   ),
+
   list(
     id = "3", title = "Q3: TODO (write the finding as a headline)",
     chart = "Fig 3: TODO (which graph, which variables)",
@@ -110,3 +141,7 @@ wellbeingUI <- function(id) {
 wellbeingServer <- function(id, parent_session) {
   story_server(id, wellbeing_figures, parent_session, next_page = "institutions")
 }
+
+
+## Kweku's Income Inequality vs HIV healthcare accessibility graph
+

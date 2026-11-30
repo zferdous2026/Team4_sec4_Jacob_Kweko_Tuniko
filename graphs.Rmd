@@ -164,3 +164,59 @@ lorenz_plot
 ```
 
 
+## Well Being Graph Income Inequality vs HIV healthcare accessibility
+```{r}
+library(WDI)
+library(tidyverse)
+
+hiv_data <- WDI(
+  country = "all",
+  indicator = c(
+    gini = "SI.POV.GINI",
+    hiv_treatment = "SH.HIV.ARTC.ZS"
+  ),
+  start = 2010,
+  end = 2024,
+  extra = TRUE
+)
+
+hiv_clean <- hiv_data %>%
+  filter(
+    region != "Aggregates",
+    !is.na(gini),
+    !is.na(hiv_treatment)
+  )
+
+hiv_clean %>%
+  count(year, sort = TRUE)
+
+hiv_plot_data <- hiv_clean %>%
+  filter(year == 2018)
+
+hiv_plot <- ggplot(
+  hiv_plot_data,
+  aes(x = gini, y = hiv_treatment)
+) +
+  geom_point(
+    aes(color = region),
+    size = 3,
+    alpha = 0.8
+  ) +
+  geom_smooth(
+    method = "lm",
+    color = "black",
+    se = TRUE
+  ) +
+  labs(
+    title = "Income Inequality vs. HIV Treatment Accessibility",
+    subtitle = "Cross-country comparison, 2018",
+    x = "Gini Index",
+    y = "Antiretroviral Therapy Coverage (%)",
+    color = "Region",
+    caption = "Source: World Bank WDI"
+  ) +
+  theme_minimal()
+
+print(hiv_plot)
+```
+
