@@ -155,6 +155,15 @@ app_theme <- bs_theme(
     }
     .feature p { color: #55595e; font-size: .92rem; }
 
+    /* Conclusion */
+    .finding-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+    .one-sentence {
+      background: linear-gradient(135deg, #0d366b, #1c5cab); color: #fff; border-radius: 16px;
+      padding: 1.6rem 2rem; margin: 2.5rem 0 1rem;
+    }
+    .one-sentence .takeaway-label { color: #bcd6f6; }
+    .one-sentence p { font-family: $headings-font-family; font-size: 1.4rem; line-height: 1.45; margin: 0; }
+
     /* Data & Methods */
     .source-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
     .source-card { border: 1px solid #e6e6e3; border-top: 4px solid $primary; border-radius: 12px; padding: 1.1rem; }
@@ -245,7 +254,7 @@ server <- function(input, output, session) {
   overTimeServer("over_time", parent_session = session)
   expectationsServer("expectations", parent_session = session)
   forecastServer("forecast", parent_session = session)
-  conclusionServer("conclusion")
+  conclusionServer("conclusion", parent_session = session)
 
   explorerServer("explorer")
   mapServer("map")

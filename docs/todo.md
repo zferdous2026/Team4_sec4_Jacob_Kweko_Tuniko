@@ -16,7 +16,7 @@ Where the app stands and what is left, in priority order. Tick items off as you 
 | Over Time | Inequality change, what drove progress | Page question, takeaway, captions |
 | Beating Expectations | Jacob's dumbbell, world map of scores | Fig 3 (what overperformers share), question, takeaway |
 | Forecast & Models | Fan chart, model comparison, importance | Page question, takeaway; optional Neural ODE |
-| Conclusion | placeholders | **Write it** (draft in chat history / report) |
+| Conclusion | Answer, 7 findings, summary chart, limitations, next steps | Team review of the wording |
 | Explorer | Done | - |
 | World Map | Map + country profile | Optional: "Change" and "Beating expectations" modes |
 | Data & Methods | Done: sources, pipeline diagram, how to read our numbers, coverage chart, indicator table, limits, reading, downloads | Check the background reading references |
@@ -38,7 +38,8 @@ Unfinished figures, "TODO" page questions and takeaways are **hidden from visito
 - [x] Beating Expectations Fig 2: world map of scores.
 - [ ] Beating Expectations Fig 3: what overperformers have in common.
 - [ ] Wellbeing: a second figure (e.g. "once income is counted, almost nothing else predicts happiness").
-- [ ] Conclusion page: the answer to the central question, limitations, next steps.
+- [x] Conclusion page: answer, findings, summary chart, limitations, next steps.
+- [ ] Team review of the Conclusion wording (`R/page_conclusion.R`).
 - [x] Data & Methods page: coverage chart, indicator table, CSV downloads, pipeline diagram, limits.
 - [ ] Check the three background reading references on Data & Methods against the originals.
 
