@@ -84,7 +84,7 @@ wellbeing_figures <- list(
     plot = function(d, toggle) health_happiness_chart(d, by_income = toggle),
     toggle = "Compare within income groups",
     height = "520px",
-    caption = "Preliminary: the third of countries with the most equal healthcare report a median happiness of 6.3, against 4.4 for the least equal third (r = 0.68, 162 countries). TODO"
+    caption = "This graph shows the relationship between healthcare equality and happiness across 162 countries, categorized into three groups based on their levels of healthcare equality. When analyzing the distribution of data points, we can see that as healthcare equality increases, the median happiness score also increases. Countries with the lowest levels of healthcare equality have a median happiness score of 4.4, compared to 6.3 for countries with the highest levels of healthcare equality. Although there is variation in happiness scores within each group, there is a strong positive correlation (r = 0.68) between the two variables. This suggests that more equal access to healthcare is associated with greater overall life satisfaction."
   ),
   
   ##Kweku's Income Inequality vs. HIV healthcare accessibilty graph
@@ -94,7 +94,9 @@ wellbeing_figures <- list(
     
     chart = "Income inequality vs. HIV treatment coverage",
     
-    caption = "Across 72 countries in 2018, income inequality exhibited a weak negative correlation (r = -0.22) with antiretroviral therapy coverage. This suggests that more economically unequal societies tend to have slightly lower HIV treatment coverage, although other factors likely play a substantial role in determining healthcare accessibility.",
+    caption = "This graph shows the relationship between income inequality and HIV treatment coverage across 72 countries in 2018. When analyzing the distribution of data points, we can see a weak negative correlation (r = −0.22), indicating that countries with higher levels of income inequality generally have lower antiretroviral therapy coverage. We can also observe that European and Central Asian countries account for many of the data points with lower Gini indices and higher treatment coverage. Although there is considerable variation in treatment coverage among countries with similar levels of income inequality, the downward trend suggests that greater income inequality may contribute to reduced healthcare accessibility and, consequently, poorer health outcomes.
+
+",
     
     plot = function(d) {
       

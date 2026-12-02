@@ -97,7 +97,7 @@ inequality_figures <- list(
     chart = "Scatter: Gini index (SWIID) vs infant mortality (log scale), 2010s",
     x = "swiid_gini", y = "infant_mort",
     plot = function(d) gini_chart(d),
-    caption = "Preliminary: r = 0.60 across 178 countries, and 0.50 at similar income levels. With the World Bank Gini the pattern is the same (r = 0.45, 160 countries). TODO"
+    caption = "This graph examines the relationship between income inequality and infant mortality rates across 178 countries. Each point represents a country, with different shades of blue distinguishing national income groups. The upward-sloping trend line demonstrates a positive correlation (r = 0.60), indicating that countries with greater income inequality tend to experience higher infant mortality rates. Even when accounting for differences in national income, the relationship remains moderately strong (r = 0.50). This suggests that national wealth alone does not determine health outcomes and that the distribution of income may play a significant role in access to healthcare and other resources essential to infant survival."
   ),
   list(
     id = "2", title = "The link is strongest among richer countries",
@@ -106,10 +106,12 @@ inequality_figures <- list(
     x = "swiid_gini", y = "infant_mort",
     plot = function(d) gini_chart(d, split = TRUE),
     height = "560px",
-    caption = "Preliminary: r = 0.66 in high-income, 0.44 upper-middle, 0.32 lower-middle and about 0 in low-income countries. TODO"
+    caption = "This graph examines the relationship between income inequality and infant mortality rates across four national income groups. Each scatterplot represents a different income classification, allowing for a comparison of the strength of this relationship at varying levels of economic development. Interestingly, the strongest positive correlation occurs among high-income countries (r = 0.66), followed by upper-middle-income countries (r = 0.44) and lower-middle-income countries (r = 0.32), while low-income countries exhibit virtually no correlation. These findings suggest that as countries become wealthier, the distribution of income may become increasingly important in determining health outcomes, demonstrating that national economic prosperity does not necessarily guarantee equitable access to resources essential to infant survival.
+
+"
   ),
   list(
-    id = "3", title = "Higher GDP per capita is associated with lower income inequality",
+    id = "3", title = "Better Economic performance is linked to lower levels of income inequality",
     stat = "r = −0.42 · 181 countries",
     chart = "Scatter: GDP per capita vs Gini index (SWIID), 2010s",
     x = "gdp_per_capita", y = "swiid_gini",

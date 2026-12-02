@@ -136,7 +136,9 @@ over_time_figures <- list(
     chart = "Change scatter: change in Gini vs % change in under-5 mortality, 2000s to 2010s",
     plot = function(d) change_chart(),
     height = "480px",
-    caption = "Preliminary: child mortality fell in almost every country between the 2000s and the 2010s, but no faster where inequality fell (r = -0.04, 175 countries; -0.07 accounting for economic growth). Across countries the link is strong (Inequality page, Figure 1); over time it disappears. TODO"
+    caption = "This graph shows the relationship between changes in income inequality and changes in under-5 mortality rates across 175 countries from the 2000s to the 2010s. When analyzing the distribution of data points, we can see that the majority of countries experienced a decrease in child mortality regardless of whether income inequality increased or decreased. The relatively flat trend line indicates almost no correlation (r = −0.04) between the two variables. Even when accounting for economic growth, the correlation remains negligible (r = −0.07). This suggests that although income inequality is associated with differences in child mortality across countries, reductions in income inequality alone do not necessarily correspond with faster improvements in health outcomes over time.
+
+"
   ),
   list(
     id = "2", title = "Growth and schooling went with faster progress; inequality and spending did not",
@@ -144,7 +146,7 @@ over_time_figures <- list(
     chart = "Bar chart: correlation of each 2000s-to-2010s change with the % change in under-5 mortality",
     plot = function(d) progress_chart(),
     height = "440px",
-    caption = "Preliminary: countries whose economies grew faster (r = -0.38) and whose secondary enrollment rose more (-0.26) cut child mortality faster. Changes in inequality, health spending and democracy show no link. Rising aid goes with slower progress (+0.31), most likely because aid goes to countries that are struggling. TODO"
+    caption = "This graph shows the relationship between changes in various socioeconomic factors and changes in under-5 mortality rates over time. When analyzing the distribution of the bars, we can see that economic growth (r = −0.38) and increased secondary school enrollment (r = −0.26) exhibit the strongest negative correlations with changes in child mortality. We can also observe that changes in income inequality, government spending on healthcare and education, and democracy exhibit no statistically significant correlations. Interestingly, increased foreign aid is associated with slower reductions in child mortality, potentially reflecting the allocation of aid to struggling countries. This suggests that economic growth and educational advancement are more closely associated with improvements in child mortality over time."
   ),
   list(
     id = "3", title = "Q3: TODO (write the finding as a headline)",

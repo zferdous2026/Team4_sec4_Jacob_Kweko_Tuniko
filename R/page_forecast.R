@@ -158,7 +158,7 @@ forecast_figures <- list(
     chart = "Fan chart: median under-5 mortality by income group, 1990-2024 and ETS forecast to 2035",
     plot = function(d) fan_chart(),
     height = "480px",
-    caption = "Preliminary: an ETS model, fitted to each income group's median since 1990, projects child mortality in low-income countries to fall to about 54 per 1,000 by 2035 (95% range 31 to 86), against about 4 in high-income countries. Shaded bands show the 80% and 95% prediction intervals; they widen with distance and are widest for low-income countries. Forecasts extend past trends and cannot foresee shocks such as COVID. TODO"
+    caption = "This graph shows historical trends and projected under-5 mortality rates from 1990 to 2035 across four national income groups. When analyzing the trajectory of the four lines, we can see that although child mortality has decreased across all income groups, a considerable disparity persists between low-income and high-income countries. Based on current trends, low-income countries are projected to experience approximately 54 deaths per 1,000 live births in 2035, compared to 4 in high-income countries. We can also observe greater uncertainty in projections for low-income countries. These projections suggest that despite global improvements in healthcare outcomes, substantial disparities in child mortality associated with differences in national wealth are likely to persist."
   ),
   list(
     id = "2", title = "The simplest forecasting models predicted best; machine learning did worst",
@@ -166,7 +166,9 @@ forecast_figures <- list(
     chart = "Bars: back-test error (MAE) predicting 2019, trained on data up to 2014",
     plot = function(d) model_chart(),
     height = "320px",
-    caption = "Preliminary: each model was trained on data up to 2014 and asked to predict child mortality in 2019 for 158 countries. Exponential smoothing (ETS) was closest, off by 2.30 deaths per 1,000 on average, beating ARIMA (2.74) and the simple drift baseline (2.80). One random forest trained on all countries at once did worst (3.26): with only about 25 years per country, simple models are hard to beat. TODO"
+    caption = "This graph shows the predictive accuracy of four different forecasting models used to estimate under-5 mortality rates across 158 countries. Each model was trained using data up to 2014 to predict child mortality rates in 2019. When analyzing the lengths of the bars, we can see that the exponential smoothing model (ETS) produced the lowest average prediction error of 2.30 deaths per 1,000 live births, while the random forest model produced the highest error of 3.26. We can also observe that the ARIMA and drift models performed relatively similarly. This indicates that more complex forecasting models do not necessarily produce more accurate predictions, particularly when historical data is limited.
+
+"
   ),
   list(
     id = "3", title = "Starting point, aid and income predict improvement; inequality does not",
@@ -174,7 +176,9 @@ forecast_figures <- list(
     chart = "Bars: random forest permutation importance for the % fall in child mortality, 2000s to 2010s",
     plot = function(d) importance_chart(),
     height = "360px",
-    caption = "Preliminary: a random forest predicting how fast each country cut child mortality between the 2000s and the 2010s relies most on where it started, on aid and on income; inequality contributes nothing, matching the Over Time page. But the model explains only 8% of the differences (out-of-bag R\u00b2 = 0.08): which countries improve fastest is hard to predict from these factors. TODO"
+    caption = "This graph shows the relative importance of various socioeconomic factors in predicting reductions in under-5 mortality rates between the 2000s and the 2010s. When analyzing the lengths of the bars, we can see that initial child mortality rates, foreign aid received, and GDP per capita have the greatest predictive importance. Healthcare equality also contributes to the model’s predictions, while income inequality contributes almost nothing. However, the model only explains 8% of the variation in child mortality improvements across countries. This suggests that although income inequality is associated with disparities in health outcomes across countries, it is not necessarily a reliable predictor of improvements in those outcomes over time.
+
+"
   )
 )
 

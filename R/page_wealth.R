@@ -159,7 +159,9 @@ wealth_figures <- list(
     chart = "Scatter: GDP per capita (log scale) vs life expectancy, 2010s, with a curved trend",
     x = "gdp_per_capita", y = "life_expect",
     plot = function(d) preston_chart(d),
-    caption = "Preliminary: r = 0.87 across 213 countries. Life expectancy rises steeply as countries move out of poverty, then levels off among rich countries (the 'Preston curve'). TODO"
+    caption = "This graph shows the relationship between GDP per capita and life expectancy across 213 countries, categorized into four different income groups. When analyzing the distribution of data points, we can see a strong positive correlation (r = 0.87), indicating that countries with higher GDP per capita generally experience higher life expectancies. Low-income and lower-middle-income countries appear to have a wider range of life expectancies, while high-income countries are more densely concentrated between 75 and 85 years. We can also observe that the trend line gradually flattens as GDP per capita increases, indicating that additional wealth is associated with increasingly smaller improvements in life expectancy. This suggests that although wealth is strongly associated with better health outcomes, other factors beyond economic prosperity may help explain differences in life expectancy.
+
+"
   ),
   list(
     id = "2", title = "Since 1960, countries have grown richer and longer-lived",
@@ -167,15 +169,17 @@ wealth_figures <- list(
     chart = "Animated bubbles: GDP per capita vs life expectancy, 1960-2024, bubble size = population",
     plot = function(d) development_path_chart(),
     height = "560px",
-    caption = "Preliminary: press play. Each bubble is a country (size = population, colour = region), moving year by year from 1960 to 2024. TODO"
+    caption = "This graph shows the relationship between GDP per capita and life expectancy across different geographical regions from 1960 to 2024. When analyzing the initial distribution of data points, we can see that European and North American countries generally have higher GDP per capita and life expectancies than countries in Sub-Saharan Africa and South Asia. Each data point varies in size depending on the population of the country it represents. As the animation progresses, we can observe variations in the rate at which countries develop economically and improve their life expectancies. These variations allow us to examine how disparities in wealth and health outcomes across geographical regions have evolved over time.
+
+"  
   ),
   list(
-    id = "3", title = "The richest fifth gets 37% of income in Sweden, 47% in the US and 60% in South Africa",
+    id = "3", title = "National Wealth and Income distribution",
     stat = "Richest 20%: 37% to 60%",
     chart = "Lorenz curves: cumulative income share by share of people, Sweden, US, South Africa",
     plot = function(d) lorenz_chart(),
     height = "520px",
-    caption = "Preliminary (Arthur's chart): the further a curve sags below the dashed line of perfect equality, the more unequal the country. The poorest 20% receive 7.9% of income in Sweden (2023), 5.1% in the United States (2024) and 3.7% in South Africa (2022). Sweden and the US are both high-income, yet the US is far more unequal: a country's wealth says little about how its income is shared. TODO"
+    caption = "The further a curve sags below the dashed line of perfect equality, the more unequal the country. The poorest 20% receive 7.9% of income in Sweden (2023), 5.1% in the United States (2024) and 3.7% in South Africa (2022). Sweden and the US are both high-income, yet the US is far more unequal: a country's wealth says little about how its income is shared. This graph let's us know that even economically prosperous countries are susceptible to high levels of Income Inequality"
   )
 )
 
