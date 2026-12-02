@@ -14,12 +14,12 @@ Where the app stands and what is left, in priority order. Tick items off as you 
 | 4. Wellbeing | Jacob's health equality vs happiness | 1-2 more figures, page question, takeaway |
 | 5. Institutions | Learning, healthcare, democracy, schooling vs life expectancy | Page question, takeaway, captions |
 | Over Time | Inequality change, what drove progress | Page question, takeaway, captions |
-| Beating Expectations | Jacob's dumbbell | Figs 2-3 (map of scores, what overperformers share), question, takeaway |
+| Beating Expectations | Jacob's dumbbell, world map of scores | Fig 3 (what overperformers share), question, takeaway |
 | Forecast & Models | Fan chart, model comparison, importance | Page question, takeaway; optional Neural ODE |
 | Conclusion | placeholders | **Write it** (draft in chat history / report) |
 | Explorer | Done | - |
 | World Map | Map + country profile | Optional: "Change" and "Beating expectations" modes |
-| Data & Methods | Sources and methods text | Coverage chart, indicator table, data download |
+| Data & Methods | Done: sources, pipeline diagram, how to read our numbers, coverage chart, indicator table, limits, reading, downloads | Check the background reading references |
 
 Unfinished figures, "TODO" page questions and takeaways are **hidden from visitors** automatically. To see them while working, set `show_drafts <- TRUE` in `R/helpers.R`.
 
@@ -35,10 +35,12 @@ Unfinished figures, "TODO" page questions and takeaways are **hidden from visito
 - [ ] Confirm the course name and add the professor in "Acknowledgements".
 
 ## 3. Content gaps
-- [ ] Beating Expectations Figs 2-3: world map of scores; what overperformers have in common.
+- [x] Beating Expectations Fig 2: world map of scores.
+- [ ] Beating Expectations Fig 3: what overperformers have in common.
 - [ ] Wellbeing: a second figure (e.g. "once income is counted, almost nothing else predicts happiness").
 - [ ] Conclusion page: the answer to the central question, limitations, next steps.
-- [ ] Data & Methods page: coverage chart, indicator table, CSV download.
+- [x] Data & Methods page: coverage chart, indicator table, CSV downloads, pipeline diagram, limits.
+- [ ] Check the three background reading references on Data & Methods against the originals.
 
 ## 4. Words (every page)
 - [ ] Page question and takeaway (currently hidden because they say TODO).

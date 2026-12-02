@@ -80,6 +80,37 @@ dumbbell_chart <- function(n = 10, always_show = "United States") {
     theme(panel.grid.minor = element_blank(), panel.grid.major.y = element_blank())
 }
 
+# Figure 2: where are the over- and underperformers? --------------------------
+# Every country coloured by its score: blue = lives longer than its income
+# predicts, red = shorter, white = about as expected. Built with plot_ly (a
+# choropleth knows country shapes from their 3-letter codes). The colour
+# scale is centred on 0 and capped at +/- 10 years so a few extreme countries
+# don't wash out the rest. Uses life_scores, not d.
+expectations_map <- function() {
+  data <- life_scores %>%
+    mutate(tip = paste0("<b>", country, "</b>",
+                        "<br>Actual: ", round(actual, 1), " years",
+                        "<br>Expected from income: ", round(expected, 1), " years",
+                        "<br>Difference: ", sprintf("%+.1f", score), " years"))
+
+  plot_ly(data, type = "choropleth", locations = ~iso3c, locationmode = "ISO-3",
+          z = ~score, zmin = -10, zmax = 10, zmid = 0,
+          # red (shorter) -> white (as expected) -> blue (longer)
+          colorscale = list(list(0, "#b2321f"), list(0.3, "#ee8a74"), list(0.5, "#f7f7f5"),
+                            list(0.7, "#86b6ef"), list(1, "#0d366b")),
+          text = ~tip, hoverinfo = "text",
+          marker = list(line = list(color = "white", width = 0.4)),
+          colorbar = list(title = list(text = "Years vs<br>expected", font = list(size = 11)),
+                          tickvals = c(-10, -5, 0, 5, 10),
+                          ticktext = c("−10 or less", "−5", "0", "+5", "+10 or more"),
+                          len = 0.75, thickness = 14),
+          height = 460) %>%
+    layout(geo = list(showframe = FALSE, showcoastlines = FALSE, showland = TRUE,
+                      landcolor = "#e3e3e0", projection = list(type = "natural earth")),
+           margin = list(l = 0, r = 0, t = 0, b = 0)) %>%
+    config(displayModeBar = FALSE)
+}
+
 expectations_figures <- list(
   list(
     id = "1", title = "Some countries live years longer than their income predicts; others far shorter",
@@ -90,9 +121,12 @@ expectations_figures <- list(
     caption = "Preliminary (Jacob's chart): Albania lives 8.4 years longer than its income predicts, the Kyrgyz Republic and Tajikistan about 7 years; many overperformers are former socialist countries that built universal healthcare and schooling. Nigeria, Eswatini and South Sudan live about 15 years less than predicted, and most underperformers are affected by HIV or conflict. The United States lives 4.8 years shorter than its income predicts. TODO"
   ),
   list(
-    id = "2", title = "Q2: TODO (write the finding as a headline)",
-    chart = "Fig 2: TODO (which graph, which variables)",
-    caption = "TODO: 2-3 sentences."
+    id = "2", title = "Sub-Saharan Africa is the only region where most countries fall short of their income",
+    stat = "Sub-Saharan Africa: median −3.1 years",
+    chart = "World map: life expectancy compared with what income predicts, 2010s",
+    plot = function(d) expectations_map(),
+    height = "460px",
+    caption = "Preliminary: blue countries live longer than their income predicts, red ones shorter. In most regions the typical country does slightly better than expected (median about +1 year), and all four large South Asian countries do (median +6). Sub-Saharan Africa stands out: only 12 of 44 countries beat their income, with a median of 3.1 years short. Both North American countries also fall short (median −2.6). Small states (under 1 million people) are left out. TODO"
   ),
   list(
     id = "3", title = "Q3: TODO (write the finding as a headline)",

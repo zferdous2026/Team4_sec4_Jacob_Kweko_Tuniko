@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 230" role="img" aria-label="Diagram: four data sources are cleaned and joined, averaged by decade, analysed, and shown on the website" font-family="Inter, Segoe UI, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#8a8f96"/>
+    </marker>
+  </defs>
+
+  <!-- 1. Four sources -->
+  <g font-size="12" fill="#ffffff" text-anchor="middle">
+    <rect x="10" y="14"  width="150" height="38" rx="8" fill="#1c5cab"/>
+    <text x="85" y="38">World Bank (24)</text>
+    <rect x="10" y="66"  width="150" height="38" rx="8" fill="#3987e5"/>
+    <text x="85" y="90">SWIID inequality (2)</text>
+    <rect x="10" y="118" width="150" height="38" rx="8" fill="#3987e5"/>
+    <text x="85" y="142">World Happiness (1)</text>
+    <rect x="10" y="170" width="150" height="38" rx="8" fill="#0d366b"/>
+    <text x="85" y="194">V-Dem institutions (4)</text>
+  </g>
+  <g stroke="#8a8f96" stroke-width="1.6" fill="none" marker-end="url(#arrow)">
+    <path d="M160 33  C 190 33, 190 111, 214 111"/>
+    <path d="M160 85  C 185 85, 190 111, 214 111"/>
+    <path d="M160 137 C 185 137, 190 111, 214 111"/>
+    <path d="M160 189 C 190 189, 190 111, 214 111"/>
+  </g>
+
+  <!-- 2-5. Steps -->
+  <g>
+    <rect x="216" y="70" width="160" height="82" rx="12" fill="#ffffff" stroke="#1c5cab" stroke-width="2"/>
+    <text x="296" y="100" font-size="14" font-weight="600" text-anchor="middle" fill="#0d366b">Clean &amp; join</text>
+    <text x="296" y="120" font-size="11" text-anchor="middle" fill="#55595e">217 countries, 1960-2025</text>
+    <text x="296" y="136" font-size="11" text-anchor="middle" fill="#55595e">regional totals removed</text>
+
+    <rect x="410" y="70" width="160" height="82" rx="12" fill="#ffffff" stroke="#1c5cab" stroke-width="2"/>
+    <text x="490" y="100" font-size="14" font-weight="600" text-anchor="middle" fill="#0d366b">Decade averages</text>
+    <text x="490" y="120" font-size="11" text-anchor="middle" fill="#55595e">one value per country</text>
+    <text x="490" y="136" font-size="11" text-anchor="middle" fill="#55595e">per decade, fills gaps</text>
+
+    <rect x="604" y="70" width="160" height="82" rx="12" fill="#ffffff" stroke="#1c5cab" stroke-width="2"/>
+    <text x="684" y="100" font-size="14" font-weight="600" text-anchor="middle" fill="#0d366b">Analysis</text>
+    <text x="684" y="120" font-size="11" text-anchor="middle" fill="#55595e">correlations, changes,</text>
+    <text x="684" y="136" font-size="11" text-anchor="middle" fill="#55595e">expected values, forecasts</text>
+
+    <rect x="798" y="70" width="152" height="82" rx="12" fill="#1c5cab"/>
+    <text x="874" y="100" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">Website</text>
+    <text x="874" y="120" font-size="11" text-anchor="middle" fill="#dbe8f8">charts read saved</text>
+    <text x="874" y="136" font-size="11" text-anchor="middle" fill="#dbe8f8">results, never re-fit</text>
+  </g>
+  <g stroke="#8a8f96" stroke-width="1.6" marker-end="url(#arrow)">
+    <line x1="376" y1="111" x2="406" y2="111"/>
+    <line x1="570" y1="111" x2="600" y2="111"/>
+    <line x1="764" y1="111" x2="794" y2="111"/>
+  </g>
+</svg>

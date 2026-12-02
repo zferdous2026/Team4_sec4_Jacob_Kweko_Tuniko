@@ -155,6 +155,23 @@ app_theme <- bs_theme(
     }
     .feature p { color: #55595e; font-size: .92rem; }
 
+    /* Data & Methods */
+    .source-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+    .source-card { border: 1px solid #e6e6e3; border-top: 4px solid $primary; border-radius: 12px; padding: 1.1rem; }
+    .source-card h5 { margin: .2rem 0 .4rem; }
+    .source-card p { font-size: .88rem; color: #55595e; margin-bottom: .5rem; }
+    .source-card .source-facts { font-weight: 600; color: #0d366b; }
+    .source-card .source-cite { font-size: .78rem; color: #7a7f86; margin: 0; }
+    .pipeline { background: #fff; border: 1px solid #e6e6e3; border-radius: 14px; padding: 1rem; margin-bottom: .6rem; }
+    .pipeline img { width: 100%; }
+    .explain-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1rem; margin-top: 1rem; }
+    .explain-card { background: #f5f6f8; border-radius: 12px; padding: 1rem 1.2rem; }
+    .explain-card h5 { color: #0d366b; font-size: 1.05rem; }
+    .explain-card p { font-size: .9rem; color: #44484e; margin: 0; }
+    .indicator-table table { font-size: .85rem; }
+    .limits li { margin-bottom: .5rem; }
+    .download-row { display: flex; flex-wrap: wrap; gap: .8rem; margin-bottom: 1rem; }
+
     /* End-of-chapter link */
     .next-chapter a {
       display: block; text-decoration: none; border-radius: 14px; padding: 1.2rem 1.5rem;

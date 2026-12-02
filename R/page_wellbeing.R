@@ -90,6 +90,7 @@ wellbeing_figures <- list(
   ##Kweku's Income Inequality vs. HIV healthcare accessibilty graph
   
   list(
+    id = "2",   # needed: the figure number, and the name of its chart output
     title = "Greater income inequality is weakly associated with lower HIV treatment coverage",
     
     chart = "Income inequality vs. HIV treatment coverage",
