@@ -203,7 +203,9 @@ institutions_figures <- list(
     chart = "Three scatters: test scores vs education spending, secondary enrollment and educational equality, 2010s",
     plot = function(d) learning_chart(d),
     height = "440px",
-    caption = "Preliminary: at similar income levels, countries where schooling is shared more equally score higher on international tests (r = 0.44, 149 countries). Enrollment matters less (0.22), and education spending hardly at all (0.06). TODO"
+    caption = "This graph shows the relationship between educational performance and three variables: education spending, secondary school enrollment, and educational equality. When analyzing the distribution of data points, we can see that educational equality has the strongest positive correlation (r = 0.44) with test scores when comparing countries with similar income levels. Secondary school enrollment exhibits a weaker positive correlation (r = 0.22), while education spending exhibits almost no correlation (r = 0.06). These variations indicate that greater financial investment in education does not necessarily translate into better educational outcomes. Instead, the equal distribution of educational opportunities appears to be more strongly associated with higher academic performance across countries.
+
+"
   ),
   list(
     id = "2", title = "Where healthcare reaches everyone, far fewer children die",
@@ -213,7 +215,9 @@ institutions_figures <- list(
     plot = function(d, toggle) health_mortality_chart(d, by_income = toggle),
     toggle = "Compare within income groups",
     height = "520px",
-    caption = "Preliminary: in the third of countries with the most equal healthcare, a median of 4.8 children per 1,000 die before age five, against 61.7 in the least equal third (r = -0.84, 174 countries). The link holds at similar income levels (r = -0.50), the strongest of any explanation in this project. TODO"
+    caption = "This graph shows the relationship between healthcare equality and under-5 mortality rates across 174 countries, categorized into three groups based on their levels of healthcare equality. When analyzing the distribution of data points, we can see that as healthcare equality increases, the median child mortality rate significantly decreases. Countries with the lowest levels of healthcare equality have a median mortality rate of 61.7 deaths per 1,000 live births, compared to 4.8 for countries with the highest levels of healthcare equality. We can also observe that a negative correlation persists when comparing countries with similar income levels (r = −0.50), indicating that equal access to healthcare is associated with better health outcomes beyond national wealth.
+
+"
   ),
   list(
     id = "3", title = "Only full democracies are clean; partial democracies are the most corrupt",
@@ -222,7 +226,9 @@ institutions_figures <- list(
     x = "democracy", y = "corruption",
     plot = function(d) democracy_corruption_chart(d),
     height = "460px",
-    caption = "Preliminary: more democratic countries are less corrupt (r = -0.68, 175 countries; -0.53 at similar income levels), but not steadily. Countries that are only partly democratic (democracy 0.2-0.4) are the most corrupt of all (median 0.81); corruption falls sharply only among full democracies (median 0.05). TODO"
+    caption = "This graph shows the relationship between electoral democracy and political corruption across 175 countries. When analyzing the distribution of data points, we can see a strong negative correlation (r = −0.68) between the two variables. However, the curvature of the trend line indicates that partial democracies experience the highest levels of corruption, while full democracies experience considerably lower levels. When accounting for differences in national income, a moderately strong negative correlation (r = −0.53) still persists. This indicates that among countries with similar levels of economic prosperity, those with stronger democratic institutions generally experience lower levels of corruption, suggesting that national wealth alone does not guarantee institutional integrity.
+
+"
   ),
   list(
     id = "4", title = "Countries with more equal schooling live longer",
@@ -232,7 +238,9 @@ institutions_figures <- list(
     plot = function(d, toggle) educ_life_chart(d, by_income = toggle),
     toggle = "Compare within income groups",
     height = "480px",
-    caption = "Preliminary (Jacob's chart): in the third of countries where schooling is shared most equally, median life expectancy is 80.6 years, against 72.1 in the middle third and 65.1 in the least equal third (r = 0.72, 175 countries). At similar income levels the link is weaker (r = 0.25). TODO"
+    caption = "This graph shows the relationship between educational equality and life expectancy across 175 countries, categorized into three groups based on their levels of educational equality. When analyzing the distribution of data points, we can see that as educational equality increases, median life expectancy also increases. Countries with the lowest levels of educational equality have a median life expectancy of 65.1 years, compared to 80.6 years for countries with the highest levels. Although the overall positive correlation (r = 0.72) weakens when comparing countries with similar income levels (r = 0.25), it remains positive. This suggests that equal access to education is associated with better health outcomes beyond national wealth.
+
+"
   )
 )
 

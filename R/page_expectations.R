@@ -118,7 +118,9 @@ expectations_figures <- list(
     chart = "Dumbbell: actual vs expected life expectancy, 10 biggest over- and underperformers and the US, 2010s",
     plot = function(d) dumbbell_chart(),
     height = "620px",
-    caption = "Preliminary (Jacob's chart): Albania lives 8.4 years longer than its income predicts, the Kyrgyz Republic and Tajikistan about 7 years; many overperformers are former socialist countries that built universal healthcare and schooling. Nigeria, Eswatini and South Sudan live about 15 years less than predicted, and most underperformers are affected by HIV or conflict. The United States lives 4.8 years shorter than its income predicts. TODO"
+    caption = "This graph shows the differences between actual life expectancy and predicted life expectancy based on national income across selected countries. When analyzing the distance between the data points, we can see that Albania exceeds its predicted life expectancy by 8.4 years, while Nigeria falls below its predicted life expectancy by 15.3 years. We can also observe that despite the United States being an economically prosperous country, its actual life expectancy is 4.8 years lower than predicted. These variations indicate that national wealth alone does not determine health outcomes. This highlights the importance of examining income inequality, as the distribution of a country’s wealth may help explain disparities in healthcare accessibility and life expectancy.
+
+"
   ),
   list(
     id = "2", title = "Sub-Saharan Africa is the only region where most countries fall short of their income",

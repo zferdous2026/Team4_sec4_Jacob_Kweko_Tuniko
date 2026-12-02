@@ -26,14 +26,22 @@ home_chapters <- c("wealth", "inequality", "spending", "wellbeing", "institution
 
 homeUI <- function(id) {
   ns <- NS(id)
-
+  
   chapter_card <- function(page) {
     ch <- chapters[[page]]
-    actionLink(ns(paste0("go_", page)), class = "chapter-card",
-               div(class = "chapter-card-icon", icon(ch$icon)),
-               div(span(class = "chapter-card-kicker", paste("Chapter", ch$n)),
-                   h5(ch$title),
-                   p(ch$teaser)))
+    
+    actionLink(
+      ns(paste0("go_", page)),
+      label = tagList(
+        div(class = "chapter-card-icon", shiny::icon(ch$icon)),
+        div(
+          span(class = "chapter-card-kicker", paste("Chapter", ch$n)),
+          h5(ch$title),
+          p(ch$teaser)
+        )
+      ),
+      class = "chapter-card"
+    )
   }
 
   div(

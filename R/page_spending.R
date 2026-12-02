@@ -105,7 +105,7 @@ spending_figures <- list(
     chart = "Two scatters: Gini before vs after taxes and transfers, against under-5 mortality (log scale), 2010s",
     plot = function(d) redistribution_chart(d),
     height = "460px",
-    caption = "Preliminary: inequality before taxes and transfers is barely linked to child mortality (r = -0.19; 0.11 at similar income levels). Inequality after them is strongly linked (r = 0.60; 0.52 at similar income). Countries where taxes and transfers remove more inequality have fewer child deaths, even at similar income (r = -0.40). TODO"
+    caption = "This graph shows the relationship between income inequality and under-5 mortality rates before and after taxes and government transfers. When analyzing the distribution of data points, we can see that before taxes and transfers, there is a weak negative correlation (r = −0.19) between income inequality and child mortality. However, after taxes and transfers, we can observe a much stronger positive correlation (r = 0.60). Countries that experience greater reductions in income inequality through redistribution generally have lower child mortality rates, even when comparing countries with similar income levels. This shows that government redistribution may play a significant role in improving health outcomes beyond a country’s level of economic prosperity."
   ),
   list(
     id = "2", title = "Countries whose governments spend more are less unequal",
@@ -114,7 +114,9 @@ spending_figures <- list(
     x = "gov_expense", y = "swiid_gini",
     plot = function(d, toggle) spending_inequality_chart(d, education = toggle),
     toggle = "Show education spending instead",
-    caption = "Preliminary: where government spending is a bigger share of the economy, inequality is lower (r = -0.49, 143 countries; -0.33 at similar income levels). Education spending alone shows almost no link (r = -0.17; -0.06 at similar income). TODO"
+    caption = "This graph shows the relationship between government spending as a percentage of GDP and income inequality after taxes and transfers across 143 countries. When analyzing the correlation between these two variables, we can see a moderate negative correlation (r = −0.49), indicating that countries whose governments spend a larger proportion of their GDP generally experience lower levels of income inequality. We can also see that when comparing countries with similar income levels, a negative correlation (r = −0.33) still exists between the two variables. This suggests that government spending may play a significant role in reducing income inequality regardless of a country’s level of economic prosperity.
+
+"
   ),
   list(
     id = "3", title = "Q3: TODO (write the finding as a headline)",
