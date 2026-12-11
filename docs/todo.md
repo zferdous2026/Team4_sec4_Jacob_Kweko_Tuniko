@@ -31,7 +31,7 @@ Unfinished figures, "TODO" page questions and takeaways are **hidden from visito
 
 ## 2. About us (needs the team)
 - [x] Names and bios for each person in `R/page_about_us.R`.
-- [ ] Optional photos: put square images in `www/team/` (e.g. `www/team/jacob.jpg`) and set `photo = "team/jacob.jpg"`. Without a photo the card shows initials.
+- [x] Team photos added (`www/team/`).
 - [x] Acknowledgements: how Claude was used (About us and footer). Optional: add a thank-you to the professor.
 
 ## 3. Content gaps
