@@ -212,6 +212,26 @@ ui <- page_navbar(
   fillable = FALSE,
   # Footer on every page (site_footer() in helpers.R)
   footer = site_footer(),
+  # When the page changes from code ("Next chapter", Home's chapter cards),
+  # Bootstrap opens the parent menu (e.g. "Story") and leaves it open. This
+  # closes any open navbar menu after every page change, and scrolls to the top
+  # so the new page starts at its header.
+  # (The menu is marked open with a "show" class without going through
+  # Bootstrap's dropdown, so the class is removed directly, just after the
+  # page switch finishes.)
+  header = tags$script(HTML("
+    $(document).on('shown.bs.tab', '.navbar', function () {
+      setTimeout(function () {
+        document.querySelectorAll('.navbar .dropdown-menu.show, .navbar .dropdown-toggle.show')
+          .forEach(function (el) { el.classList.remove('show'); });
+        document.querySelectorAll('.navbar .dropdown-toggle[aria-expanded=\"true\"]')
+          .forEach(function (el) { el.setAttribute('aria-expanded', 'false'); });
+        // 'instant': Bootstrap's smooth scrolling gets interrupted while the
+        // new page's charts load, leaving you halfway down
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }, 0);
+    });
+  ")),
 
   nav_panel("Home", homeUI("home"), value = "home"),
   nav_panel("About us", aboutUsUI("about_us"), value = "about_us"),

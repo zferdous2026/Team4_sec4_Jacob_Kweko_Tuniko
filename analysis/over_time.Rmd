@@ -146,16 +146,22 @@ progress_chart <- function() {
                    "<br>p = ", signif(p, 2))
     )
 
-  ggplot(data, aes(x = r, y = change, fill = clear, text = tip)) +
+  p <- ggplot(data, aes(x = r, y = change, fill = clear, text = tip)) +
     geom_col(width = 0.65) +
     geom_vline(xintercept = 0, colour = "grey40") +
     scale_fill_manual(values = c("Clear link (p < 0.05)" = "#1c5cab", "No clear link" = "#c8c7c1"),
                       name = NULL) +
     scale_x_continuous(limits = c(-0.45, 0.45)) +
-    labs(x = "Correlation with % change in under-5 mortality\n(negative = faster progress)",
+    labs(x = "Correlation with % change in under-5 mortality (negative = faster progress)",
          y = NULL) +
     theme_minimal(base_size = 12) +
     theme(panel.grid.minor = element_blank(), panel.grid.major.y = element_blank())
+
+  # Converted here (not by the template) so the legend can sit ABOVE the chart:
+  # the template puts legends below, where this one ran into the axis title
+  ggplotly(p, tooltip = "text", height = 440) %>%
+    layout(legend = list(orientation = "h", x = 0, y = 1.1)) %>%
+    config(displayModeBar = FALSE)
 }
 ```
 

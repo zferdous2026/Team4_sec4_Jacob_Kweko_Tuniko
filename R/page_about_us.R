@@ -4,27 +4,47 @@
 # Owner: everyone (each person edits their own entry in `team` below)
 #
 # ## Your tasks
-# 1. Fill in your full name, role and a 1-2 sentence bio in `team`.
+# 1. Fill in your full name and a short bio in `team`.
 #    Entries that still say "TODO" are hidden from visitors.
 # 2. Optional photo: put a square image in www/team/ (e.g. www/team/jacob.jpg)
 #    and set photo = "team/jacob.jpg". Without a photo, your initials are shown.
-# 3. Check the course line and add the professor under acknowledgements.
+# 3. `acknowledgements` (below) says how Claude was
+#    used; add a thank-you to the professor there if you like.
 # =============================================================================
 
 team <- list(
-  list(name = "Jacob De Fonseka", initials = "JD", photo = NULL,
-       role = "Inequality, health and institutions graphs",
-       bio  = "TODO: 1-2 sentences about you (major, interests, what you worked on)."),
   list(name = "Kweku Arthur-Mensah", initials = "KA", photo = NULL,
-       role = "Wealth and income distribution graphs",
-       bio  = "TODO: 1-2 sentences about you."),
-  list(name = "Tuniko", initials = "T", photo = NULL,   # TODO: full name
-       role = "Website, data pipeline and forecasting models",
-       bio  = "TODO: 1-2 sentences about you.")
+       bio  = paste("My name is Kweku Arthur-Mensah, and I am a sophomore at Washington and Lee",
+                    "University majoring in neuroscience on the pre-med track. I have wrestled for",
+                    "over seven years and now compete as a Division III wrestler. Outside of",
+                    "athletics and academics, I enjoy spending time with friends, training at the",
+                    "gym, and trying new food.")),
+  list(name = "Tornike", initials = "T", photo = NULL,
+       bio  = paste("My name is Tornike, and I am a first-year at Washington and Lee University",
+                    "from Batumi, Georgia. I plan to double major in economics and politics with a",
+                    "minor in data science, with the goal of a career in economic consulting.",
+                    "Before college, I managed wine service for a Georgian wine business and spent",
+                    "a high school exchange year in Missouri. Outside the classroom, I enjoy",
+                    "lifting, running, hiking, and reading about history and geopolitics.")),
+  list(name = "Jacob De Fonseka", initials = "JD", photo = NULL,
+       bio  = paste("My name is Jacob De Fonseka, and I am a sophomore at Washington and Lee",
+                    "University studying neuroscience on the pre-med track. I am from Ocean",
+                    "Township, New Jersey, and my parents emigrated from Sri Lanka. I hope to become",
+                    "a physician and am considering dermatology, anesthesiology, and cardiology.",
+                    "After years in track and field, I now serve as an assistant coach for the",
+                    "Washington and Lee track team. I also work as an EMT, volunteer with Remote",
+                    "Area Medical, and serve as Treasurer of Students Providing Aid (SPAid). In my",
+                    "free time, I enjoy the gym, surfing, good food, and time with friends and family."))
 )
 
-course <- "DATA 101 Capstone · Washington and Lee University"   # TODO: check
-acknowledgements <- "TODO: thank the professor and anyone who helped."
+course <- "Washington and Lee University"
+# Shown under "Acknowledgements" on About us. Add a line thanking the
+# professor here if you like.
+acknowledgements <- paste(
+  "We used Claude, an AI assistant made by Anthropic, to help build this project:",
+  "writing and debugging the R code for the data pipeline, charts and website,",
+  "designing the site, and drafting some of its text. We chose the questions and",
+  "data, reviewed its work, and are responsible for the final result.")
 
 # A round photo, or a coloured circle with the person's initials (drawn as SVG)
 avatar <- function(person, colour) {

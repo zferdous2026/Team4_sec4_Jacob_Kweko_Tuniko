@@ -118,7 +118,7 @@ expectations_figures <- list(
     chart = "Dumbbell: actual vs expected life expectancy, 10 biggest over- and underperformers and the US, 2010s",
     plot = function(d) dumbbell_chart(),
     height = "620px",
-    caption = "This graph shows the differences between actual life expectancy and predicted life expectancy based on national income across selected countries. When analyzing the distance between the data points, we can see that Albania exceeds its predicted life expectancy by 8.4 years, while Nigeria falls below its predicted life expectancy by 15.3 years. We can also observe that despite the United States being an economically prosperous country, its actual life expectancy is 4.8 years lower than predicted. These variations indicate that national wealth alone does not determine health outcomes. This highlights the importance of examining income inequality, as the distribution of a country’s wealth may help explain disparities in healthcare accessibility and life expectancy.
+    caption = "Each row is a country. The grey dot is the life expectancy its income would predict (from a line fitted across all countries, 2010s averages), the coloured dot is how long people actually live, and the line between them is the gap. The biggest overperformers are mostly former or current socialist countries, such as Albania (8.4 years longer than predicted), Kyrgyzstan and Tajikistan, which built universal healthcare and schooling, along with several South Asian countries. Every one of the ten biggest underperformers is in sub-Saharan Africa, where HIV (South Africa, Lesotho, Eswatini) and conflict (South Sudan, the Central African Republic) cut lives short, led by Nigeria at 15.3 years below. The United States, the richest country shown, falls 4.8 years short. Income predicts a lot, but not everything: countries with similar incomes can differ in life expectancy by more than a decade.
 
 "
   ),
@@ -128,7 +128,7 @@ expectations_figures <- list(
     chart = "World map: life expectancy compared with what income predicts, 2010s",
     plot = function(d) expectations_map(),
     height = "460px",
-    caption = "Preliminary: blue countries live longer than their income predicts, red ones shorter. In most regions the typical country does slightly better than expected (median about +1 year), and all four large South Asian countries do (median +6). Sub-Saharan Africa stands out: only 12 of 44 countries beat their income, with a median of 3.1 years short. Both North American countries also fall short (median −2.6). Small states (under 1 million people) are left out. TODO"
+    caption = "Blue countries live longer than their income predicts, red ones shorter. In most regions the typical country does slightly better than expected (median about +1 year), and all four large South Asian countries do (median +6). Sub-Saharan Africa stands out: only 12 of 44 countries beat their income, with a median of 3.1 years short. Both North American countries also fall short (median −2.6). Small states (under 1 million people) are left out."
   ),
   list(
     id = "3", title = "Q3: TODO (write the finding as a headline)",

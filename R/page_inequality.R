@@ -117,7 +117,7 @@ inequality_figures <- list(
     x = "gdp_per_capita", y = "swiid_gini",
     plot = function(d) arthur_gdp_gini_chart(d),
     height = "460px",
-    caption = "Preliminary (Arthur's chart): the graph shows a negative relationship between GDP per capita and income inequality (r = -0.42, 181 countries). Each point represents a country, and the red line shows the linear trend. Source: World Bank WDI (GDP) and SWIID (Gini). TODO"
+    caption = "The graph shows a negative relationship between GDP per capita and income inequality (r = -0.42, 181 countries). Each point represents a country, and the red line shows the linear trend. Source: World Bank WDI (GDP) and SWIID (Gini)."
   )
 )
 

@@ -8,8 +8,8 @@
 # ## Notes for the team
 # - Source and indicator facts are read from data/indicator_info.csv, so they
 #   update themselves when the data pipeline (data-raw/) is re-run.
-# - Background reading: CHECK each reference against the original before the
-#   final submission (author, year, title, journal).
+# - Background reading and the SWIID citation were checked against their
+#   publishers' records (Dec 2026): authors, years, titles, volumes and pages.
 # - The two illustrations are in www/img/ (pipeline.svg, correlation.svg).
 # =============================================================================
 
@@ -27,7 +27,7 @@ data_sources <- list(
   list(source = "SWIID", icon = "scale-unbalanced",
        name = "Standardized World Income Inequality Database",
        what = "Income inequality (Gini) before and after taxes and transfers, comparable across countries.",
-       cite = "Solt, F. (2020). Measuring income inequality across countries and over time: the Standardized World Income Inequality Database. Social Science Quarterly, 101(3).",
+       cite = "Solt, F. (2020). Measuring income inequality across countries and over time: the Standardized World Income Inequality Database. Social Science Quarterly, 101(3), 1183–1199.",
        link = "https://fsolt.org/swiid/"),
   list(source = "World Happiness Report", icon = "face-smile",
        name = "World Happiness Report 2026",
@@ -148,12 +148,10 @@ aboutUI <- function(id) {
 
     h3(class = "section-title", "Background reading"),
     tags$ul(class = "limits",
-      tags$li("Preston, S. H. (1975). The changing relation between mortality and level of economic development. ",
-              tags$i("Population Studies"), ", 29(2). The 'Preston curve' on our Wealth page."),
-      tags$li("Wilkinson, R. & Pickett, K. (2009). ", tags$i("The Spirit Level: Why More Equal Societies Almost Always Do Better."),
-              " The argument that inequality itself harms health."),
-      tags$li("Deaton, A. (2003). Health, inequality, and economic development. ",
-              tags$i("Journal of Economic Literature"), ", 41(1). A critical review of that argument.")
+      # HTML() keeps italics and punctuation together (no stray spaces)
+      tags$li(HTML("Preston, S. H. (1975). The changing relation between mortality and level of economic development. <i>Population Studies</i>, 29(2), 231&ndash;248. The 'Preston curve' on our Wealth page.")),
+      tags$li(HTML("Wilkinson, R. &amp; Pickett, K. (2009). <i>The Spirit Level: Why More Equal Societies Almost Always Do Better</i>. London: Allen Lane. The argument that inequality itself harms health.")),
+      tags$li(HTML("Deaton, A. (2003). Health, inequality, and economic development. <i>Journal of Economic Literature</i>, 41(1), 113&ndash;158. A critical review of that argument."))
     ),
 
     h3(class = "section-title", "Download the data"),

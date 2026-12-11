@@ -6,43 +6,12 @@ output: html_document
 ---
 
 
-```{r}
-
-install.packages(c("WDI", "ggplot2", "dplyr"))
-
-```
-
-```{r}
+```{r setup}
+# Packages (install once in the console if missing, not here:
+#   install.packages(c("WDI", "ggplot2", "dplyr", "tidyverse")))
 library(WDI)
 library(ggplot2)
 library(dplyr)
-```
-```{r}  
-
-install.packages("rlang")
-
-```
-
-```{r}
-
-packageVersion("rlang")
-
-```
-
-```{r}
-
-library(WDI)
-library(ggplot2)
-library(dplyr)
-
-```
-```{r}
-
-install.packages(
-  c("rlang", "ggplot2", "dplyr"),
-  dependencies = TRUE
-)
-
 ```
 
 ```{r}
@@ -192,6 +161,9 @@ hiv_clean %>%
 
 hiv_plot_data <- hiv_clean %>%
   filter(year == 2018)
+
+# Save the data the website's Wellbeing Figure 2 reads (R/page_wellbeing.R)
+saveRDS(hiv_plot_data, "data/hiv_plot_data.rds")
 
 hiv_plot <- ggplot(
   hiv_plot_data,

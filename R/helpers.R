@@ -174,12 +174,13 @@ site_footer <- function() {
             p("World Bank World Development Indicators · SWIID (Solt) · ",
               "World Happiness Report · V-Dem")),
         div(tags$b("Team 4"),
-            p("Jacob · Kweku · Tuniko"),
+            p("Kweku · Tornike · Jacob"),
             tags$a(href = "https://github.com/zferdous2026/Team4_sec4_Jacob_Kweko_Tuniko",
                    target = "_blank", icon("github"), " Code on GitHub"))
       ),
       p(class = "footer-note",
-        "All results show associations between countries, not causes.")
+        "All results show associations between countries, not causes. ",
+        "Built with help from Claude, an AI assistant by Anthropic (see About us).")
     )
   )
 }

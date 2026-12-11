@@ -26,13 +26,13 @@ Unfinished figures, "TODO" page questions and takeaways are **hidden from visito
 ## 1. Now (housekeeping)
 - [ ] Commit and push everything (charts, fixes, new data script, design).
 - [x] Remove Foreign Money (page, notebook, numbering, docs, report outline).
-- [ ] Delete repo clutter: `GiniMAP.Rmd` (duplicate), the 44 MB OECD CSV, `gini_world_data.csv`; retire the old `FINAL...` notebooks once their authors agree.
-- [ ] Remove `install.packages()` lines from `graphs.Rmd`.
+- [x] Delete repo clutter: old `FINAL...` notebooks, duplicate `GiniMAP.Rmd`, OECD CSV, `gini_world_data.csv`.
+- [x] `graphs.Rmd`: `install.packages()` lines removed; HIV chart data now saved with `saveRDS()`.
 
 ## 2. About us (needs the team)
-- [ ] Full name, role and a 1-2 sentence bio for each person in `R/page_about_us.R`.
+- [x] Names and bios for each person in `R/page_about_us.R`.
 - [ ] Optional photos: put square images in `www/team/` (e.g. `www/team/jacob.jpg`) and set `photo = "team/jacob.jpg"`. Without a photo the card shows initials.
-- [ ] Confirm the course name and add the professor in "Acknowledgements".
+- [x] Acknowledgements: how Claude was used (About us and footer). Optional: add a thank-you to the professor.
 
 ## 3. Content gaps
 - [x] Beating Expectations Fig 2: world map of scores.
@@ -41,15 +41,15 @@ Unfinished figures, "TODO" page questions and takeaways are **hidden from visito
 - [x] Conclusion page: answer, findings, summary chart, limitations, next steps.
 - [ ] Team review of the Conclusion wording (`R/page_conclusion.R`).
 - [x] Data & Methods page: coverage chart, indicator table, CSV downloads, pipeline diagram, limits.
-- [ ] Check the three background reading references on Data & Methods against the originals.
+- [x] Check the three background reading references on Data & Methods against the originals.
 
 ## 4. Words (every page)
 - [ ] Page question and takeaway (currently hidden because they say TODO).
-- [ ] Final captions: replace "Preliminary ... TODO" with 2-3 plain sentences; check every number in the notebooks.
+- [x] Final captions written; no "Preliminary" left. Optional: re-check numbers in the notebooks.
 - [ ] Association language throughout ("is linked to", never "causes").
 
 ## 5. Finish
-- [ ] Report (`report/report.Rmd`): one section per page; check every citation.
+- [x] ~~Report~~: not required.
 - [ ] Deploy (e.g. shinyapps.io) and click through the whole story on a laptop and a phone.
 - [ ] Check SWIID's licence allows including its data file.
 - [ ] Optional: Neural ODE on the Forecast page; map modes; dark mode switch.

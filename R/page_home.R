@@ -84,7 +84,7 @@ homeUI <- function(id) {
     div(class = "team-preview",
         div(class = "team-preview-text",
             h4("Made by Team 4"),
-            p(paste0("Jacob, Kweku and Tuniko, for ", course, "."))),
+            p(paste0("Kweku, Tornike and Jacob, students at ", course, "."))),
         actionButton(ns("about_us"), tagList("About us ", icon("users")),
                      class = "btn-outline-primary"))
   )
